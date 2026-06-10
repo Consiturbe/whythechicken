@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0D0500">
+<title>🍗 Pollo Frito CDMX — Roma Norte</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --r:#E31E2D; --o:#F77F00; --y:#FCBF49; --cr:#FFF3DC;
+  --bg:#0D0500; --bg2:#160A00; --bg3:#1E0E00;
+  --card:#1E0E00; --card2:#261200;
+  --bord:rgba(252,191,73,.11); --bord2:rgba(252,191,73,.22);
+  --t:#FFF3DC; --t2:rgba(255,243,220,.75); --t3:rgba(255,243,220,.40);
+  --gc:#22C55E; --danger:#FF4444; --blue:#38BDF8;
+  --nav-h:64px; --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#0D0500!important}
+body{font-family:'DM Sans',sans-serif;background:var(--bg)!important;color:var(--t);height:100%;overflow:hidden}
+#app{height:100vh;height:-webkit-fill-available;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+
+/* TOPBAR */
+#topbar{
+  flex-shrink:0;background:#0D0500;border-bottom:2px solid var(--o);
+  padding:0 16px;padding-top:env(safe-area-inset-top,0px);
+  height:calc(56px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;justify-content:space-between;
+}
+.tb-left{display:flex;align-items:center;gap:9px}
+.tb-ico{font-size:1.5rem;line-height:1}
+.tb-name{font-family:'Bebas Neue';font-size:1.2rem;letter-spacing:3px;color:var(--y);line-height:1}
+.tb-sub{font-size:.56rem;color:var(--o);letter-spacing:1px;text-transform:uppercase;margin-top:1px}
+.tb-right{text-align:right}
+#save-dot{width:7px;height:7px;border-radius:50%;background:var(--gc);display:inline-block;margin-left:4px;vertical-align:middle}
+#save-dot.saving{background:var(--y);animation:blink .5s infinite alternate}
+@keyframes blink{from{opacity:.3}to{opacity:1}}
+#save-txt{font-size:.56rem;color:var(--t3);font-family:'DM Mono'}
+
+/* SCROLL */
+#scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg)}
+.page{display:none;padding:14px 13px calc(var(--nav-h) + var(--safe-b) + 18px);background:var(--bg);min-height:100%}
+.page.active{display:block}
+
+/* BOTTOM NAV */
+#nav{
+  flex-shrink:0;height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);
+  background:#0D0500;border-top:2px solid var(--o);display:flex;align-items:stretch;z-index:10;
+}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  cursor:pointer;font-size:.54rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;
+  transition:color .15s;-webkit-user-select:none;user-select:none;position:relative;}
+.nb .ico{font-size:1.25rem;line-height:1;transition:transform .15s}
+.nb.active{color:var(--y)}
+.nb.active .ico{transform:scale(1.18)}
+.nb.active::after{content:'';position:absolute;top:0;left:15%;right:15%;height:2px;background:var(--y);border-radius:0 0 3px 3px}
+.nbadge{position:absolute;top:4px;right:calc(50% - 18px);background:var(--r);color:#fff;font-size:.48rem;font-weight:700;padding:1px 4px;border-radius:8px;font-family:'DM Mono';min-width:15px;text-align:center;border:1px solid var(--bg)}
+
+/* PAGE HEADER */
+.pgtitle{font-family:'Bebas Neue';font-size:2rem;letter-spacing:3px;color:var(--y);line-height:1;margin-bottom:3px}
+.pgtitle .acc{color:var(--o)}
+.pgdesc{font-size:.76rem;color:var(--t2);margin-bottom:14px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--bord);border-radius:11px;padding:13px 15px;margin-bottom:10px}
+.card.hi{border:2px solid var(--o);background:linear-gradient(135deg,rgba(247,127,0,.12),var(--card))}
+.card.ycard{border:2px solid var(--y);background:linear-gradient(135deg,rgba(252,191,73,.09),var(--card))}
+.card.rcard{border:2px solid var(--r);background:rgba(227,30,45,.07)}
+.ctitle{font-size:.63rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3);font-weight:700;margin-bottom:9px}
+.ctitle.o{color:var(--o)} .ctitle.y{color:var(--y)} .ctitle.g{color:var(--gc)}
+
+/* STATS */
+.s2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.s3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px}
+.stat{background:var(--card2);border:1px solid var(--bord);border-radius:9px;padding:11px 9px}
+.stat .sl{font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;font-weight:700}
+.stat .sv{font-family:'DM Mono';font-size:1.1rem;color:var(--y);line-height:1}
+.stat .ss{font-size:.6rem;color:var(--t3);margin-top:2px}
+.stat.r{border-color:rgba(227,30,45,.35);background:rgba(227,30,45,.07)} .stat.r .sv{color:var(--danger)}
+.stat.g{border-color:rgba(34,197,94,.28);background:rgba(34,197,94,.06)} .stat.g .sv{color:var(--gc)}
+.stat.o{border-color:rgba(247,127,0,.3);background:rgba(247,127,0,.06)} .stat.o .sv{color:var(--o)}
+.stat.b{border-color:rgba(56,189,248,.22);background:rgba(56,189,248,.06)} .stat.b .sv{color:var(--blue)}
+
+/* PROGRESS */
+.pb{background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden}
+.pbf{height:100%;border-radius:5px;transition:width .5s}
+.pb-lg{height:18px} .pb-md{height:9px} .pb-sm{height:5px}
+.pblabs{display:flex;justify-content:space-between;font-size:.56rem;color:var(--t3);margin-top:3px;font-weight:700;text-transform:uppercase}
+
+/* HERO */
+.hero{font-family:'Bebas Neue';letter-spacing:1px;line-height:1}
+.hxl{font-size:2.6rem} .hlg{font-size:1.9rem} .hmd{font-size:1.4rem}
+
+/* FORMS */
+.fg{margin-bottom:9px}
+.fg label{display:block;font-size:.68rem;color:var(--t2);font-weight:600;margin-bottom:3px}
+input,select,textarea{
+  width:100%;background:rgba(0,0,0,.4);border:1.5px solid var(--bord2);
+  color:var(--t);padding:9px 11px;border-radius:8px;
+  font-family:'DM Sans';font-size:.85rem;outline:none;-webkit-appearance:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--o)}
+input[type=number]{font-family:'DM Mono';text-align:right;color:var(--y)}
+textarea{resize:vertical;min-height:65px}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+select option{background:var(--bg2);color:var(--t)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans';font-size:.8rem;font-weight:700;transition:all .12s}
+.btn-full{width:100%;margin-top:4px}
+.btn-o{background:var(--o);color:#0D0500} .btn-o:active{background:#d06e00;transform:scale(.98)}
+.btn-y{background:var(--y);color:#0D0500} .btn-y:active{transform:scale(.98)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--t2);border:1px solid var(--bord)}
+.btn-danger{background:rgba(227,30,45,.15);color:var(--danger);border:1px solid rgba(227,30,45,.3)}
+.btn-gc{background:rgba(34,197,94,.15);color:var(--gc);border:1px solid rgba(34,197,94,.3)}
+.btn-sm{padding:5px 11px;font-size:.72rem}
+
+/* DIVIDER */
+.div{height:1px;background:var(--bord);margin:11px 0}
+
+/* ALERTS */
+.alert{padding:9px 13px;border-radius:8px;font-size:.78rem;line-height:1.5;margin-bottom:11px;font-weight:500}
+.alert-y{background:rgba(252,191,73,.1);border:1.5px solid rgba(252,191,73,.3);color:var(--y)}
+.alert-o{background:rgba(247,127,0,.1);border:1.5px solid rgba(247,127,0,.3);color:var(--o)}
+.alert-g{background:rgba(34,197,94,.1);border:1.5px solid rgba(34,197,94,.3);color:var(--gc)}
+.alert-b{background:rgba(56,189,248,.1);border:1.5px solid rgba(56,189,248,.25);color:var(--blue)}
+.alert-r{background:rgba(227,30,45,.1);border:1.5px solid rgba(227,30,45,.3);color:var(--danger)}
+
+/* TAGS */
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:.6rem;font-weight:700;letter-spacing:.3px}
+.tag-o{background:rgba(247,127,0,.2);color:var(--o);border:1px solid rgba(247,127,0,.3)}
+.tag-g{background:rgba(34,197,94,.15);color:var(--gc);border:1px solid rgba(34,197,94,.3)}
+.tag-r{background:rgba(227,30,45,.15);color:var(--danger);border:1px solid rgba(227,30,45,.3)}
+.tag-y{background:rgba(252,191,73,.15);color:var(--y);border:1px solid rgba(252,191,73,.3)}
+.tag-b{background:rgba(56,189,248,.15);color:var(--blue);border:1px solid rgba(56,189,248,.25)}
+.tag-gray{background:rgba(255,255,255,.07);color:var(--t3);border:1px solid var(--bord)}
+
+/* TABLES */
+.tw{overflow-x:auto;border-radius:8px;border:1px solid var(--bord)}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+thead tr{background:var(--bg2)}
+th{padding:7px 9px;text-align:left;font-size:.58rem;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);font-weight:700;white-space:nowrap;border-bottom:1px solid var(--o)}
+th.r{text-align:right}
+td{padding:8px 9px;border-top:1px solid var(--bord);color:var(--t);font-weight:500}
+td.mono{font-family:'DM Mono';text-align:right}
+td.mono.y{color:var(--y)} td.mono.g{color:var(--gc)} td.mono.r{color:var(--danger)}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.tfr td{background:var(--bg2);font-weight:700;border-top:2px solid var(--o)}
+
+/* MODALS */
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:flex-end;justify-content:center}
+.mbg.open{display:flex}
+.modal{background:var(--bg2);border-radius:16px 16px 0 0;border-top:2px solid var(--o);padding:18px 15px calc(18px + var(--safe-b));width:100%;max-height:90vh;overflow-y:auto}
+.mtitle{font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:2px;color:var(--y);margin-bottom:14px}
+.mactions{display:flex;gap:8px;margin-top:12px}
+.drag{width:34px;height:4px;background:rgba(255,255,255,.16);border-radius:2px;margin:0 auto 14px}
+
+/* MISC */
+.empty{text-align:center;padding:26px 18px;color:var(--t3);font-size:.82rem;font-weight:600}
+.empty .eico{font-size:1.9rem;margin-bottom:7px;display:block}
+.sechdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.sechdr h3{font-size:.9rem;font-weight:700;color:var(--t)}
+.ni{background:rgba(0,0,0,.4);border:1px solid var(--bord2);color:var(--y);padding:4px 6px;border-radius:6px;font-family:'DM Mono';font-size:.73rem;text-align:right;outline:none;width:76px}
+.ni:focus{border-color:var(--o)}
+.ni.sm{width:40px;text-align:center}
+.pcat{border-radius:9px;overflow:hidden;margin-bottom:9px;border:1px solid var(--bord)}
+.pcat-hdr{padding:10px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:.86rem;font-weight:700;color:var(--t)}
+.pcat-body{display:none}
+.pcat-body.open{display:block}
+.pcat-row{display:grid;grid-template-columns:1fr 42px 76px 62px 28px;gap:4px;align-items:center;padding:7px 11px;border-top:1px solid var(--bord)}
+.pcat-row:nth-child(odd){background:rgba(255,255,255,.02)}
+.chk{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid var(--bord);cursor:pointer;-webkit-user-select:none;user-select:none}
+.chk:last-child{border-bottom:none}
+.chk-box{width:21px;height:21px;border-radius:5px;border:2px solid rgba(255,255,255,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:all .2s;margin-top:1px;color:#0D0500}
+.chk.done .chk-box{background:var(--gc);border-color:var(--gc)}
+.chk.done .chk-text{opacity:.4;text-decoration:line-through}
+.chk-text{font-size:.84rem;font-weight:500;line-height:1.3;color:var(--t)}
+.chk-note{font-size:.68rem;color:var(--t3);margin-top:2px;line-height:1.3}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--o);border-radius:2px}
+
+/* MENU ITEMS */
+.menu-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bord)}
+.menu-item:last-child{border-bottom:none}
+
+/* TABS */
+.tabs{display:flex;gap:0;margin-bottom:11px;border-radius:8px;overflow:hidden;border:1px solid var(--bord)}
+.tab-btn{flex:1;padding:8px;font-size:.75rem;font-weight:700;background:var(--card2);color:var(--t2);border:none;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--o);color:#0D0500}
+
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page.active>.card,.page.active>.s2,.page.active>.s3{animation:up .2s ease both}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="tb-left">
+    <span class="tb-ico">🍗</span>
+    <div>
+      <div class="tb-name">POLLO FRITO CDMX</div>
+      <div class="tb-sub">📍 Av. Yucatán · Roma Norte · 2026</div>
+    </div>
+  </div>
+  <div class="tb-right">
+    <span id="save-dot"></span>
+    <div id="save-txt">Guardado ✓</div>
+  </div>
+</div>
+
+<!-- SCROLL -->
+<div id="scroll">
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="page active" id="pg-dash">
+  <div class="pgtitle">DASH<span class="acc">BOARD</span></div>
+  <div class="pgdesc">Pollo Frito · Av. Yucatán · Roma Norte · Apertura agosto 2026</div>
+
+  <!-- CUENTA REGRESIVA -->
+  <div class="card ycard" style="padding:14px 15px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div class="ctitle y" style="margin:0">⏳ Cuenta regresiva — Apertura agosto 2026</div>
+      <div style="font-family:'DM Mono';font-size:1.1rem;color:var(--y);font-weight:700" id="d-dias-left">— días</div>
+    </div>
+    <div class="pb pb-md"><div class="pbf" id="d-tiempo-bar" style="width:0%;background:linear-gradient(90deg,var(--o),var(--y))"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:.6rem;color:var(--t3);margin-top:3px">
+      <span>9 Jun 2026</span><span id="d-tiempo-pct" style="color:var(--y);font-weight:700">0%</span><span>1 Ago 2026</span>
+    </div>
+  </div>
+
+  <!-- STATS PRINCIPALES -->
+  <div class="s2">
+    <div class="stat"><div class="sl">Inversión inicial</div><div class="sv" id="d-inv">$0</div><div class="ss">Para arrancar</div></div>
+    <div class="stat g"><div class="sl">Ahorrado</div><div class="sv" id="d-aho">$0</div><div class="ss" id="d-aho-pct">0%</div></div>
+    <div class="stat r" id="d-falta-card"><div class="sl">Falta para abrir</div><div class="sv" id="d-falta">$0</div><div class="ss" id="d-falta-ss"></div></div>
+    <div class="stat"><div class="sl">Gasto mensual</div><div class="sv" id="d-men">$0</div><div class="ss">Recurrente</div></div>
+  </div>
+
+  <!-- BARRA AHORRO GENERAL -->
+  <div class="card hi">
+    <div class="ctitle y">🐷 Progreso general — Meta de apertura</div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+      <span style="font-family:'DM Mono';font-size:.95rem;color:var(--gc)" id="d-bar-aho">$0</span>
+      <span style="font-size:.68rem;color:var(--t3)">meta <span id="d-bar-meta">$0</span></span>
+    </div>
+    <div class="pb pb-lg"><div class="pbf" id="d-bar" style="width:0%;background:linear-gradient(90deg,var(--r),var(--o))"></div></div>
+    <div class="pblabs"><span>25% base</span><span>50% mitad</span><span>75% ya mero</span><span style="color:var(--gc)">100% ¡ABRIR! 🍗</span></div>
+    <button class="btn btn-y btn-full" style="margin-top:10px" onclick="goTo('socios')">👥 Ver aportaciones por socio →</button>
+  </div>
+
+  <!-- CUÁNTO VENDER POR DÍA -->
+  <div class="card rcard">
+    <div class="ctitle" style="color:var(--danger)">🎯 ¿Cuánto necesitamos vender cada día?</div>
+    <div style="text-align:center;padding:6px 0 10px">
+      <div style="font-size:.7rem;color:var(--t3);margin-bottom:4px">VENTAS MÍNIMAS DIARIAS PARA CUBRIR GASTOS</div>
+      <div class="hero hxl" style="color:var(--y)" id="d-venta-dia">$0</div>
+      <div style="font-size:.72rem;color:var(--t2);margin-top:3px" id="d-venta-dia-sub">calculando...</div>
+    </div>
+    <div style="height:1px;background:var(--bord);margin:8px 0"></div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bord)">
+      <span style="font-size:.78rem;color:var(--t2)">Gasto mensual total</span>
+      <span style="font-family:'DM Mono';font-size:.82rem;color:var(--y)" id="dash-gastos-total">$0</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bord)">
+      <span style="font-size:.78rem;color:var(--t2)">Ventas necesarias/mes</span>
+      <span style="font-family:'DM Mono';font-size:.82rem;color:var(--o)" id="dash-ventas-eq">$0</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bord)">
+      <span style="font-size:.78rem;color:var(--t2)">Clientes mínimos/día</span>
+      <span style="font-family:'DM Mono';font-size:.82rem;color:var(--y)" id="dash-cli-eq">0</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0">
+      <span style="font-size:.78rem;color:var(--t2)">Para ganar $5,000/mes extra c/u</span>
+      <span style="font-family:'DM Mono';font-size:.82rem;color:var(--gc)" id="dash-cli-util">0</span>
+    </div>
+  </div>
+
+  <!-- ESCENARIOS -->
+  <div class="card">
+    <div class="ctitle o">📊 Escenarios de rentabilidad</div>
+    <div id="dash-escenarios"></div>
+    <div style="font-size:.63rem;color:var(--t3);margin-top:5px">Ticket promedio $120 · 26 días/mes · costo producto 40%</div>
+  </div>
+
+  <!-- CHECKLIST PROGRESO -->
+  <div class="card">
+    <div class="ctitle">✅ Checklist apertura</div>
+    <div class="pb pb-md" style="margin-bottom:5px"><div class="pbf" id="d-chk-bar" style="width:0%;background:var(--o)"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:.7rem">
+      <span style="color:var(--t2)" id="d-chk-lbl">0 de 0 completados</span>
+      <span style="color:var(--y);font-weight:700" id="d-chk-pct">0%</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px;width:100%" onclick="goTo('check')">Ver checklist completo →</button>
+  </div>
+
+  <!-- VENTAS HOY -->
+  <div class="card">
+    <div class="ctitle">🧾 Ventas este mes</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div class="hero hmd" style="color:var(--gc)" id="d-vmes">$0</div>
+        <div style="font-size:.68rem;color:var(--t3)" id="d-vmes-sub">0 registros</div></div>
+      <button class="btn btn-o btn-sm" onclick="goTo('ventas')">+ Venta</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AHORRO ═══ -->
+<div class="page" id="pg-ahorro">
+  <div class="pgtitle">MI <span class="acc">AHORRO</span></div>
+  <div class="pgdesc">Registra cada peso que juntas para abrir</div>
+
+  <div class="card hi" style="text-align:center;padding:18px 15px">
+    <div class="ctitle y">META — Inversión inicial total</div>
+    <div class="hero hxl" style="color:var(--y)" id="a-meta">$0</div>
+    <div style="font-size:.68rem;color:var(--t3);margin-top:3px">Calculado de tu presupuesto</div>
+    <div class="div"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left">
+      <div><div style="font-size:.6rem;color:var(--t3);text-transform:uppercase;margin-bottom:3px">Ahorrado</div>
+        <div class="hero hmd" style="color:var(--gc)" id="a-total">$0</div></div>
+      <div><div style="font-size:.6rem;color:var(--t3);text-transform:uppercase;margin-bottom:3px">Falta</div>
+        <div class="hero hmd" id="a-falta" style="color:var(--danger)">$0</div></div>
+    </div>
+    <div style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;font-size:.63rem;color:var(--t3);margin-bottom:4px">
+        <span>$0</span><span id="a-pct-lbl" style="color:var(--y);font-weight:700;font-size:.78rem">0%</span><span id="a-meta-lbl">$0</span>
+      </div>
+      <div class="pb pb-lg"><div class="pbf" id="a-bar" style="width:0%;background:linear-gradient(90deg,var(--r),var(--o))"></div></div>
+      <div class="pblabs"><span>25%</span><span>50%</span><span>75%</span><span style="color:var(--gc)">¡ABRIR! 🍗</span></div>
+    </div>
+  </div>
+
+  <!-- SIMULADOR -->
+  <div class="card">
+    <div class="ctitle o">📅 ¿Cuándo puedo abrir?</div>
+    <div class="fg"><label>¿Cuánto puedes ahorrar por mes?</label>
+      <input type="number" id="a-sim" placeholder="10000" inputmode="numeric" oninput="simAhorro()"></div>
+    <div id="a-sim-res" style="font-size:.8rem;color:var(--t2);line-height:1.7;min-height:20px"></div>
+  </div>
+
+  <!-- REGISTRAR -->
+  <div class="card">
+    <div class="ctitle">➕ Registrar ahorro</div>
+    <div class="fg"><label>Fecha</label><input type="date" id="a-fecha"></div>
+    <div class="fg"><label>¿De dónde viene?</label>
+      <input type="text" id="a-concepto" placeholder="Ej: Sueldo, venta de algo, préstamo..."></div>
+    <div class="fg"><label>Monto ($)</label>
+      <input type="number" id="a-monto" placeholder="0" inputmode="numeric"></div>
+    <button class="btn btn-y btn-full" onclick="addAhorro()">💰 Guardar depósito</button>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div class="sechdr"><h3>Historial</h3>
+    <button class="btn btn-danger btn-sm" onclick="if(confirm('¿Borrar?')){DATA.ahorro.historial=[];save();renderAhorro()}">Limpiar</button>
+  </div>
+  <div class="tw">
+    <table><thead><tr><th>Fecha</th><th>Concepto</th><th class="r">Monto</th><th class="r">Acum.</th><th></th></tr></thead>
+    <tbody id="a-hist"></tbody></table>
+  </div>
+</div>
+
+<!-- ═══ PRESUPUESTO ═══ -->
+<div class="page" id="pg-pres">
+  <div class="pgtitle">PRESU<span class="acc">PUESTO</span></div>
+  <div class="pgdesc">Inversión para arrancar. Toca ✏️ para editar. Valores reales CDMX 2026.</div>
+  <div class="alert alert-r">⚡ <strong>Importante:</strong> Tienes 2 freidoras eléctricas. Verifica que la instalación del puesto aguante la carga — probablemente necesitas mejorar el cableado eléctrico.</div>
+  <div class="alert alert-y">💧 <strong>Sin agua corriente:</strong> Necesitas un tinaco o garrafones grandes + bomba manual. Obligatorio para manipulación de alimentos (COFEPRIS).</div>
+  <div id="pres-content"></div>
+  <div style="border:2px dashed var(--bord2);border-radius:9px;padding:11px;margin-bottom:11px;text-align:center">
+    <button class="btn btn-ghost" style="width:100%" onclick="openModal('m-pcat')">＋ Agregar categoría</button>
+  </div>
+  <div class="card hi" style="text-align:center;padding:18px">
+    <div class="ctitle">INVERSIÓN TOTAL ESTIMADA</div>
+    <div class="hero hxl" style="color:var(--y)" id="p-total">$0</div>
+    <div style="font-size:.68rem;color:var(--t3);margin-top:3px" id="p-usd"></div>
+    <div style="font-size:.72rem;color:var(--o);margin-top:6px" id="p-presup-status"></div>
+  </div>
+</div>
+
+<!-- ═══ VENTAS ═══ -->
+<div class="page" id="pg-ventas">
+  <div class="pgtitle">PUNTO DE <span class="acc">VENTA</span></div>
+  <div class="pgdesc">Caja del día + registro mensual completo</div>
+
+  <div class="s3">
+    <div class="stat g"><div class="sl">Hoy</div><div class="sv" id="v-hoy">$0</div><div class="ss" id="v-hoy-cli">0 cli.</div></div>
+    <div class="stat o"><div class="sl">Este mes</div><div class="sv" id="v-mes">$0</div><div class="ss" id="v-mes-dias">0 días</div></div>
+    <div class="stat b"><div class="sl">Ticket prom.</div><div class="sv" id="v-tick">$0</div></div>
+  </div>
+  <div class="s2">
+    <div class="stat"><div class="sl">Mejor día</div><div class="sv" id="v-best">$0</div><div class="ss" id="v-best-f">—</div></div>
+    <div class="stat"><div class="sl">Total acumulado</div><div class="sv" id="v-acum">$0</div></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button id="vtab-caja" class="tab-btn active" onclick="vtab('caja')">🧾 Caja</button>
+    <button id="vtab-hist" class="tab-btn" onclick="vtab('hist')">📊 Registro mensual</button>
+    <button id="vtab-menu" class="tab-btn" onclick="vtab('menu')">🍗 Menú</button>
+  </div>
+
+  <!-- TAB CAJA -->
+  <div id="vp-caja">
+    <div class="card">
+      <div class="ctitle o">➕ Registrar venta</div>
+      <div class="fr2">
+        <div class="fg"><label>Fecha</label><input type="date" id="v-fecha"></div>
+        <div class="fg"><label>Clientes</label><input type="number" id="v-cli" placeholder="0" inputmode="numeric"></div>
+      </div>
+      <div class="fg"><label>Turno</label>
+        <select id="v-turno">
+          <option>Ventas del día</option><option>Turno mañana</option><option>Turno tarde/noche</option>
+          <option>Fin de semana</option><option>Evento especial</option><option>Delivery</option>
+        </select>
+      </div>
+      <div class="fg"><label>Nota extra</label><input type="text" id="v-desc" placeholder="Ej: llovió, promo 2x1..."></div>
+      <div class="fg"><label>Total vendido ($)</label>
+        <input type="number" id="v-monto" placeholder="0" inputmode="numeric" style="font-size:1rem;font-weight:700"></div>
+      <div class="fr2" style="margin-top:8px">
+        <button class="btn btn-ghost" onclick="corteCaja()">🧾 Corte</button>
+        <button class="btn btn-o" onclick="addVenta()">+ Registrar</button>
+      </div>
+    </div>
+    <div class="sechdr"><h3>🗓️ Hoy</h3></div>
+    <div id="v-hoy-list"></div>
+  </div>
+
+  <!-- TAB HISTORIAL MENSUAL -->
+  <div id="vp-hist" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px">
+      <button onclick="cambiarMes(-1)" style="background:var(--card2);border:1px solid var(--bord);color:var(--t);padding:7px 12px;border-radius:7px;cursor:pointer;font-size:.95rem">‹</button>
+      <div style="flex:1;text-align:center">
+        <div style="font-family:'Bebas Neue';font-size:1.2rem;letter-spacing:2px;color:var(--y)" id="vh-mes-label">JUNIO 2026</div>
+        <div style="font-size:.63rem;color:var(--t3)" id="vh-mes-sub">0 días registrados</div>
+      </div>
+      <button onclick="cambiarMes(1)" style="background:var(--card2);border:1px solid var(--bord);color:var(--t);padding:7px 12px;border-radius:7px;cursor:pointer;font-size:.95rem">›</button>
+    </div>
+
+    <div class="s3" style="margin-bottom:11px">
+      <div class="stat g"><div class="sl">Total mes</div><div class="sv" id="vh-total">$0</div></div>
+      <div class="stat"><div class="sl">Días op.</div><div class="sv" id="vh-dias">0</div></div>
+      <div class="stat o"><div class="sl">Prom/día</div><div class="sv" id="vh-prom">$0</div></div>
+    </div>
+    <div class="s2" style="margin-bottom:11px">
+      <div class="stat"><div class="sl">Clientes mes</div><div class="sv" id="vh-cli">0</div></div>
+      <div class="stat b"><div class="sl">Ticket prom.</div><div class="sv" id="vh-tick">$0</div></div>
+    </div>
+
+    <!-- META BARRA -->
+    <div class="card" style="padding:11px 13px;margin-bottom:11px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+        <div class="ctitle" style="margin:0">Meta mensual $</div>
+        <input class="ni" type="number" id="vh-meta" value="120000" inputmode="numeric" oninput="renderVHistorial()">
+      </div>
+      <div class="pb pb-md" style="margin-bottom:4px"><div class="pbf" id="vh-bar" style="width:0%;background:linear-gradient(90deg,var(--r),var(--o))"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.67rem">
+        <span style="color:var(--t3)" id="vh-pct-lbl">0%</span>
+        <span style="color:var(--t3)" id="vh-falta-lbl">Falta $0</span>
+      </div>
+    </div>
+
+    <!-- DESGLOSE SEMANAS -->
+    <div id="vh-semanas" style="margin-bottom:11px"></div>
+
+    <!-- TABLA -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+      <div style="font-size:.78rem;font-weight:700">Registro diario</div>
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ CSV</button>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Fecha</th><th>Desc.</th><th class="r">Ventas</th><th class="r">Cli.</th><th class="r">Ticket</th><th></th></tr></thead>
+        <tbody id="v-body"></tbody>
+        <tfoot><tr class="tfr">
+          <td colspan="2"><strong>TOTAL MES</strong></td>
+          <td class="mono y" id="vf-total">$0</td>
+          <td class="mono" id="vf-cli" style="color:var(--t2)">0</td>
+          <td class="mono" id="vf-tick" style="color:var(--t2)">$0</td>
+          <td></td>
+        </tr></tfoot>
+      </table>
+    </div>
+
+    <!-- CIERRE -->
+    <div style="margin-top:12px;padding:11px;background:var(--card2);border-radius:9px;border:1px solid var(--bord)">
+      <div style="font-size:.78rem;font-weight:700;margin-bottom:5px">📋 Cierre de mes</div>
+      <div style="font-size:.7rem;color:var(--t2);margin-bottom:9px">Resumen completo con utilidad neta vs gastos reales.</div>
+      <button class="btn btn-o btn-full" onclick="cierreMes()">📊 Ver cierre del mes</button>
+    </div>
+  </div>
+
+  <!-- TAB MENÚ -->
+  <div id="vp-menu" style="display:none">
+    <div id="prod-list"></div>
+    <div style="border:2px dashed var(--bord2);border-radius:9px;padding:11px;margin-top:8px;text-align:center">
+      <button class="btn btn-ghost" style="width:100%" onclick="openModal('m-prod')">＋ Agregar producto al menú</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHECKLIST ═══ -->
+<div class="page" id="pg-check">
+  <div class="pgtitle">CHECK<span class="acc">LIST</span></div>
+  <div class="pgdesc">Todo lo que necesitas resolver antes de abrir. Toca para marcar.</div>
+  <div class="card" style="margin-bottom:13px">
+    <div class="ctitle">Progreso general</div>
+    <div class="pb pb-md" style="margin-bottom:5px"><div class="pbf" id="ck-bar" style="width:0%;background:var(--o)"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:.72rem">
+      <span style="color:var(--t2)" id="ck-lbl">0 de 0</span>
+      <span style="color:var(--y);font-weight:700" id="ck-pct">0%</span>
+    </div>
+  </div>
+  <div id="ck-content"></div>
+</div>
+
+<!-- ═══ MÁS ═══ -->
+<div class="page" id="pg-mas">
+  <div class="pgtitle">MÁS <span class="acc">SECCIONES</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('emp')"><span style="font-size:1.5rem">👥</span><span>Socios / Equipo</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('inv-comida')"><span style="font-size:1.5rem">🍗</span><span>Inventario Comida</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('inv-utensilios')"><span style="font-size:1.5rem">🔪</span><span>Inventario Utensilios</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('prov')"><span style="font-size:1.5rem">🤝</span><span>Proveedores</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="goTo('gastos')"><span style="font-size:1.5rem">📅</span><span>Gastos Mensuales</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="goTo('packing')"><span style="font-size:1.5rem">📦</span><span>Packing / Imagen</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('notas')"><span style="font-size:1.5rem">📝</span><span>Notas</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('inv')"><span style="font-size:1.5rem">📦</span><span>Inv. General</span></button>
+  </div>
+
+  <div style="height:1px;background:var(--bord);margin:4px 0 12px"></div>
+  <div style="font-size:.68rem;font-weight:700;color:var(--o);text-transform:uppercase;letter-spacing:1px;margin-bottom:9px">📂 Nuevas secciones</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('inv-articulos')"><span style="font-size:1.5rem">🗃️</span><span>Inv. Artículos</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('costos')"><span style="font-size:1.5rem">🧮</span><span>Costos por pieza</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('costo-material')"><span style="font-size:1.5rem">📦</span><span>Costos de material</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('recetas')"><span style="font-size:1.5rem">📖</span><span>Recetas</span></button>
+    <button class="btn btn-ghost" style="flex-direction:column;gap:4px;padding:15px;height:auto" onclick="showSub('estaciones')"><span style="font-size:1.5rem">🏭</span><span>Estaciones</span></button>
+  </div>
+
+  <div id="sub-emp" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('emp')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">👥 Socios / Empleados</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModal('m-emp')">+ Agregar</button>
+    </div>
+    <div class="alert alert-b">💡 <strong>CDMX 2026:</strong> Salario mínimo $315.04/día = $9,582/mes. Si tienen socios, definan bien cómo se reparten las ganancias desde el principio.</div>
+    <div class="tw"><table><thead><tr><th>Nombre</th><th>Rol</th><th class="r">Sueldo/mes</th><th>IMSS</th><th></th></tr></thead>
+    <tbody id="emp-body"></tbody>
+    <tfoot><tr class="tfr"><td colspan="2">TOTAL NÓMINA</td><td class="mono y" id="emp-total">$0</td><td colspan="2"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- INVENTARIO COMIDA -->
+  <div id="sub-inv-comida" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('inv-comida')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">🍗 Inventario de Comida</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModalInvComida()">+ Agregar</button>
+    </div>
+    <div class="alert alert-y" style="font-size:.72rem">💡 Actualiza el stock diariamente antes de abrir el puesto. Stock mínimo = lo que necesitas para 1 día de operación.</div>
+    <div id="inv-comida-list"></div>
+  </div>
+
+  <!-- INVENTARIO UTENSILIOS -->
+  <div id="sub-inv-utensilios" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('inv-utensilios')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">🔪 Inventario de Utensilios</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModalInvUtil()">+ Agregar</button>
+    </div>
+    <div class="alert alert-b" style="font-size:.72rem">🔧 Registra todo el equipo y utensilios. Marca el estado para saber qué necesita mantenimiento o reemplazo.</div>
+    <div id="inv-util-list"></div>
+  </div>
+
+  <div id="sub-inv" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('inv')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">📦 Inventario</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModal('m-inv')">+ Agregar</button>
+    </div>
+    <div class="tw"><table><thead><tr><th>Artículo</th><th>Cat.</th><th class="r">Stock</th><th>Estado</th><th></th></tr></thead>
+    <tbody id="inv-body"></tbody></table></div>
+  </div>
+
+  <div id="sub-prov" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('prov')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">🤝 Proveedores</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModal('m-prov')">+ Agregar</button>
+    </div>
+    <div id="prov-list"></div>
+  </div>
+
+  <div id="sub-notas" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('notas')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">📝 Notas</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModal('m-nota')">+ Nueva</button>
+    </div>
+    <div id="notas-list"></div>
+  </div>
+
+  <!-- ══ INVENTARIO DE ARTÍCULOS ══ -->
+  <div id="sub-inv-articulos" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('inv-articulos')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">🗃️ Inventario de Artículos</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModal('m-art')">+ Agregar</button>
+    </div>
+    <div class="alert alert-y" style="font-size:.72rem">📦 Equipo, utensilios, empaques y papelería — todo lo que no es alimento. Marca el estado para saber qué reponer.</div>
+
+    <!-- TABS CATEGORÍAS -->
+    <div style="display:flex;gap:5px;margin-bottom:11px;overflow-x:auto;padding-bottom:3px">
+      <button id="art-tab-todos" onclick="artTab('todos')" style="padding:6px 12px;border-radius:7px;border:1.5px solid var(--o);background:var(--o);color:#0D0500;font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap">Todos</button>
+      <button id="art-tab-equipo" onclick="artTab('Equipo')" style="padding:6px 12px;border-radius:7px;border:1.5px solid var(--bord);background:var(--card2);color:var(--t2);font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap">🔧 Equipo</button>
+      <button id="art-tab-utensilios" onclick="artTab('Utensilios')" style="padding:6px 12px;border-radius:7px;border:1.5px solid var(--bord);background:var(--card2);color:var(--t2);font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap">🔪 Utensilios</button>
+      <button id="art-tab-empaques" onclick="artTab('Empaques')" style="padding:6px 12px;border-radius:7px;border:1.5px solid var(--bord);background:var(--card2);color:var(--t2);font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap">📦 Empaques</button>
+      <button id="art-tab-papeleria" onclick="artTab('Papelería')" style="padding:6px 12px;border-radius:7px;border:1.5px solid var(--bord);background:var(--card2);color:var(--t2);font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap">📋 Papelería</button>
+      <button id="art-tab-limpieza" onclick="artTab('Limpieza')" style="padding:6px 12px;border-radius:7px;border:1.5px solid var(--bord);background:var(--card2);color:var(--t2);font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap">🧹 Limpieza</button>
+    </div>
+
+    <!-- STATS SEMÁFORO -->
+    <div class="s3" style="margin-bottom:11px">
+      <div class="stat r"><div class="sl">Reponer</div><div class="sv" id="art-reponer">0</div></div>
+      <div class="stat" style="border-color:rgba(247,127,0,.3)"><div class="sl" style="color:var(--t3)">Revisar</div><div class="sv" style="color:var(--o)" id="art-revisar">0</div></div>
+      <div class="stat g"><div class="sl">OK</div><div class="sv" id="art-ok">0</div></div>
+    </div>
+    <div id="art-list"></div>
+  </div>
+
+  <!-- ══ COSTOS POR PIEZA ══ -->
+  <div id="sub-costos" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('costos')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">🧮 Costos por pieza</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModal('m-costo')">+ Producto</button>
+    </div>
+    <div class="alert alert-o" style="font-size:.72rem">💡 Calcula el costo real de producir cada producto: ingredientes + empaque + operación. Así sabes exactamente cuánto ganas por cada orden.</div>
+    <div id="costos-list"></div>
+  </div>
+
+  <!-- ══ COSTOS DE MATERIAL ══ -->
+  <div id="sub-costo-material" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('costo-material')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">📦 Costos operativos de material</h3>
+    </div>
+    <div class="alert alert-b" style="font-size:.72rem">📦 Registra cuánto cuesta cada material de empaque y presentación. La app calcula el costo total por orden automáticamente.</div>
+
+    <!-- RESUMEN COSTO POR ORDEN -->
+    <div class="card hi" style="padding:14px 15px;margin-bottom:12px">
+      <div class="ctitle y">💰 Costo total de material por orden</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="hero hmd" style="color:var(--y)" id="mat-total-orden">$0.00</div>
+        <div style="text-align:right">
+          <div style="font-size:.68rem;color:var(--t3)">Al mes (26 días)</div>
+          <div style="font-family:'DM Mono';font-size:.82rem;color:var(--o)" id="mat-total-mes">$0</div>
+        </div>
+      </div>
+      <div style="font-size:.68rem;color:var(--t3)" id="mat-subtexto">Suma de todos los materiales por orden</div>
+    </div>
+
+    <!-- LISTA DE MATERIALES -->
+    <div id="mat-list"></div>
+
+    <!-- SIMULADOR DE ÓRDENES -->
+    <div class="card" style="margin-top:4px">
+      <div class="ctitle o">📊 Simulador de costo según órdenes</div>
+      <div class="fg"><label>¿Cuántas órdenes vendes por día?</label>
+        <input type="number" id="mat-sim-ordenes" inputmode="numeric" placeholder="50" value="50" oninput="renderMaterial()">
+      </div>
+      <div id="mat-sim-resultado"></div>
+    </div>
+  </div>
+
+  <!-- ══ RECETAS ══ -->
+  <div id="sub-recetas" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('recetas')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">📖 Recetas estandarizadas</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModal('m-receta')">+ Receta</button>
+    </div>
+    <div class="alert alert-g" style="font-size:.72rem">⚖️ Las recetas estandarizadas garantizan que el sabor sea siempre igual, quien sea que cocine. Cada paso con cantidad exacta.</div>
+    <div id="recetas-list"></div>
+  </div>
+
+  <!-- ══ ESTACIONES DE TRABAJO ══ -->
+  <div id="sub-estaciones" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bord)">
+      <button class="btn btn-ghost btn-sm" onclick="hideSub('estaciones')">← Volver</button>
+      <h3 style="font-size:.95rem;font-weight:700">🏭 Estaciones de trabajo</h3>
+      <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="openModal('m-estacion')">+ Estación</button>
+    </div>
+    <div class="alert alert-b" style="font-size:.72rem">🏭 Define claramente qué hace cada persona en cada estación. Reduce errores, acelera el servicio y facilita capacitar a nuevos empleados.</div>
+    <div id="estaciones-list"></div>
+  </div>
+</div>
+
+<!-- ═══ SOCIOS ═══ -->
+<div class="page" id="pg-socios">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+    <button class="btn btn-ghost btn-sm" onclick="goTo('dash')">← Dashboard</button>
+    <div class="pgtitle" style="margin:0">SOCIOS <span class="acc">& ROLES</span></div>
+  </div>
+  <div class="pgdesc">3 socios · Apertura agosto 2026 · Av. Yucatán, Roma Norte</div>
+
+  <!-- RESUMEN APORTACIONES -->
+  <div class="card hi" style="padding:15px">
+    <div class="ctitle y">💰 Aportación de cada socio — partes iguales</div>
+    <div style="font-size:.72rem;color:var(--t2);margin-bottom:12px;line-height:1.5">
+      Los <strong style="color:var(--y)">3 socios aportan partes iguales</strong> de la inversión total.
+      Cons pone maquinaria y mobiliario. Ana y Martín ponen el resto en efectivo.
+      Ganancias: <strong style="color:var(--y)">33.33% cada uno</strong>.
+    </div>
+
+    <!-- META POR SOCIO -->
+    <div style="padding:10px;background:rgba(252,191,73,.1);border-radius:8px;border:1px solid var(--bord2);margin-bottom:12px;text-align:center">
+      <div style="font-size:.65rem;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">Cada socio debe aportar</div>
+      <div style="font-family:'Bebas Neue';font-size:1.8rem;color:var(--y);line-height:1" id="meta-por-socio">$0</div>
+      <div style="font-size:.65rem;color:var(--t3);margin-top:2px">(inversión total ÷ 3)</div>
+    </div>
+
+    <!-- CONS -->
+    <div style="padding:12px;background:rgba(0,0,0,.25);border-radius:9px;border-left:3px solid var(--y);margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-family:'Bebas Neue';font-size:1.2rem;letter-spacing:2px;color:var(--y)">🍗 CONS</div>
+        <span class="tag tag-y">Fundadora · 33%</span>
+      </div>
+      <div style="font-size:.75rem;color:var(--t2);line-height:1.6;margin-bottom:8px">
+        ✦ <strong>Maquinaria</strong> — 2 freidoras eléctricas<br>
+        ✦ <strong>Mobiliario</strong> — 4 mesas + sillas<br>
+        ✦ <strong>Know How</strong> — experiencia operando el negocio<br>
+        ✦ <strong>Letrero luminoso + utensilios de cocina</strong>
+      </div>
+      <div style="font-size:.68rem;color:var(--t3);margin-bottom:4px">Anota el valor de lo que aportas</div>
+      <input type="number" id="cons-input" placeholder="0" inputmode="numeric"
+        style="background:rgba(0,0,0,.3);border:1px solid rgba(252,191,73,.35);color:var(--y);padding:6px 10px;border-radius:6px;font-family:'DM Mono';font-size:.85rem;text-align:right;outline:none;width:100%;margin-bottom:6px"
+        oninput="renderSocios()">
+      <div class="pb pb-sm"><div class="pbf" id="cons-bar" style="width:0%;background:var(--y)"></div></div>
+      <div style="font-size:.62rem;color:var(--t3);margin-top:2px" id="cons-pct">0% de su parte</div>
+    </div>
+
+    <!-- ANA -->
+    <div style="padding:12px;background:rgba(0,0,0,.25);border-radius:9px;border-left:3px solid #E879A0;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-family:'Bebas Neue';font-size:1.2rem;letter-spacing:2px;color:#E879A0">🎨 ANA</div>
+        <span class="tag" style="background:rgba(232,121,160,.15);color:#E879A0;border:1px solid rgba(232,121,160,.3)">Socia · 33%</span>
+      </div>
+      <div style="font-size:.75rem;color:var(--t2);line-height:1.6;margin-bottom:8px">
+        ✦ <strong>Remodelación</strong> del puesto (parte proporcional)<br>
+        ✦ <strong>Branding</strong> — diseño e identidad visual del negocio<br>
+        ✦ <strong>Redes sociales</strong> — Instagram, TikTok, contenido
+      </div>
+      <div style="font-size:.68rem;color:var(--t3);margin-bottom:4px">¿Cuánto llevas aportado?</div>
+      <input type="number" id="ana-input" placeholder="0" inputmode="numeric"
+        style="background:rgba(0,0,0,.3);border:1px solid rgba(232,121,160,.3);color:#E879A0;padding:6px 10px;border-radius:6px;font-family:'DM Mono';font-size:.85rem;text-align:right;outline:none;width:100%;margin-bottom:6px"
+        oninput="renderSocios()">
+      <div class="pb pb-sm"><div class="pbf" id="ana-bar" style="width:0%;background:#E879A0"></div></div>
+      <div style="font-size:.62rem;color:var(--t3);margin-top:2px" id="ana-pct">0% de su parte</div>
+    </div>
+
+    <!-- MARTIN -->
+    <div style="padding:12px;background:rgba(0,0,0,.25);border-radius:9px;border-left:3px solid var(--blue);margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-family:'Bebas Neue';font-size:1.2rem;letter-spacing:2px;color:var(--blue)">🛠️ MARTÍN</div>
+        <span class="tag tag-b">Socio · 33%</span>
+      </div>
+      <div style="font-size:.75rem;color:var(--t2);line-height:1.6;margin-bottom:8px">
+        ✦ <strong>Remodelación</strong> del puesto (parte proporcional)<br>
+        ✦ <strong>Administración</strong> y supervisión del negocio<br>
+        ✦ <strong>Delivery</strong> — logística de pedidos a domicilio<br>
+        ✦ <strong>Sistemas</strong> — punto de venta, apps, tecnología
+      </div>
+      <div style="font-size:.68rem;color:var(--t3);margin-bottom:4px">¿Cuánto llevas aportado?</div>
+      <input type="number" id="martin-input" placeholder="0" inputmode="numeric"
+        style="background:rgba(0,0,0,.3);border:1px solid rgba(74,158,232,.3);color:var(--blue);padding:6px 10px;border-radius:6px;font-family:'DM Mono';font-size:.85rem;text-align:right;outline:none;width:100%;margin-bottom:6px"
+        oninput="renderSocios()">
+      <div class="pb pb-sm"><div class="pbf" id="martin-bar" style="width:0%;background:var(--blue)"></div></div>
+      <div style="font-size:.62rem;color:var(--t3);margin-top:2px" id="martin-pct">0% de su parte</div>
+    </div>
+
+    <!-- BARRA GENERAL DEL EQUIPO -->
+    <div style="padding:12px;background:rgba(252,191,73,.06);border-radius:8px;border:1px solid var(--bord2)">
+      <div style="font-size:.68rem;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Progreso total del equipo</div>
+      <div class="pb pb-lg" style="margin-bottom:5px"><div class="pbf" id="socios-bar-total" style="width:0%;background:linear-gradient(90deg,var(--r),var(--o))"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.68rem;margin-bottom:8px">
+        <span style="color:var(--t3)"><span id="socios-pct-total" style="color:var(--y);font-weight:700">0%</span> juntos</span>
+        <span style="color:var(--t3)">Meta: <span style="color:var(--y)" id="socios-meta">$0</span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+        <span style="font-size:.76rem;color:var(--t2)">Total aportado</span>
+        <span style="font-family:'DM Mono';font-size:.86rem;color:var(--gc)" id="socios-total">$0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="font-size:.76rem;color:var(--t2)">Falta</span>
+        <span style="font-family:'DM Mono';font-size:.86rem" id="socios-falta">$0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPARTO DE GANANCIAS -->
+  <div class="card">
+    <div class="ctitle o">💵 Reparto de ganancias — 33.33% cada uno</div>
+    <div style="font-size:.72rem;color:var(--t2);margin-bottom:10px;line-height:1.5">Partes iguales para los 3 socios. Primero se cubren gastos fijos, luego se reinvierte 20% y el 80% restante se reparte.</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:rgba(252,191,73,.07);border-radius:7px;border:1px solid rgba(252,191,73,.2)">
+        <div><div style="font-weight:700;font-size:.85rem">🍗 Cons — 33.33%</div><div style="font-size:.67rem;color:var(--t3)">Maquinaria + mobiliario + know how</div></div>
+        <div style="text-align:right"><div style="font-family:'Bebas Neue';font-size:1.3rem;color:var(--y)" id="cons-ganancia">$0/mes</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:rgba(232,121,160,.07);border-radius:7px;border:1px solid rgba(232,121,160,.2)">
+        <div><div style="font-weight:700;font-size:.85rem">🎨 Ana — 33.33%</div><div style="font-size:.67rem;color:var(--t3)">Remodelación + branding + redes</div></div>
+        <div style="text-align:right"><div style="font-family:'Bebas Neue';font-size:1.3rem;color:#E879A0" id="ana-ganancia">$0/mes</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:rgba(74,158,232,.07);border-radius:7px;border:1px solid rgba(74,158,232,.2)">
+        <div><div style="font-weight:700;font-size:.85rem">🛠️ Martín — 33.33%</div><div style="font-size:.67rem;color:var(--t3)">Remodelación + admin + delivery + sistemas</div></div>
+        <div style="text-align:right"><div style="font-family:'Bebas Neue';font-size:1.3rem;color:var(--blue)" id="martin-ganancia">$0/mes</div></div>
+      </div>
+    </div>
+    <div style="font-size:.67rem;color:var(--t3);margin-top:10px;padding:8px;background:rgba(0,0,0,.2);border-radius:6px">
+      💡 Fórmula: (Ventas − Costos − Gastos fijos) × 80% ÷ 3 por socio. Firmar contrato de socios antes de abrir.
+    </div>
+  </div>
+
+  <!-- PROYECCIÓN CUÁNTO GENERARÍA -->
+  <div class="card">
+    <div class="ctitle g">📊 ¿Cuánto generaría el negocio en CDMX?</div>
+    <div style="font-size:.7rem;color:var(--t3);margin-bottom:8px">Proyección real Roma Norte · ticket $120 · 26 días/mes · costo producto 40%</div>
+    <div id="socios-proyeccion"></div>
+  </div>
+</div>
+
+<!-- ═══ GASTOS MENSUALES ═══ -->
+<div class="page" id="pg-gastos">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+    <button class="btn btn-ghost btn-sm" onclick="goTo('mas')">← Volver</button>
+    <div class="pgtitle" style="margin:0">GASTOS <span class="acc">MENSUALES</span></div>
+  </div>
+  <div id="gas-content"></div>
+  <div class="card hi">
+    <div class="ctitle">TOTAL MENSUAL</div>
+    <div class="hero hxl" style="color:var(--y)" id="g-total">$0</div>
+    <div class="div"></div>
+    <div style="font-size:.72rem;color:var(--t2)">Para cubrir gastos necesitas vender al menos:</div>
+    <div style="font-family:'DM Mono';font-size:1.1rem;color:var(--o);font-weight:700;margin-top:4px" id="g-eq">$0/mes</div>
+    <div style="font-size:.65rem;color:var(--t3)" id="g-eq-cli">≈ 0 clientes/día</div>
+  </div>
+</div>
+
+<!-- ═══ PACKING ═══ -->
+<div class="page" id="pg-packing">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+    <button class="btn btn-ghost btn-sm" onclick="goTo('mas')">← Volver</button>
+    <div class="pgtitle" style="margin:0">PACKING <span class="acc">E IMAGEN</span></div>
+  </div>
+  <div class="alert alert-o">🎨 <strong>Concepto clave:</strong> Sin agua corriente → todo debe ser <strong>seco, práctico y con imagen</strong>. El packing bien diseñado en Roma Norte puede hacerte viral en Instagram.</div>
+
+  <div class="card">
+    <div class="ctitle o">🍗 Propuesta de packing SIN AGUA</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="menu-item">
+        <div><div style="font-size:.85rem;font-weight:700">Cajas craft con ventana</div><div style="font-size:.7rem;color:var(--t3)">Para tiras, alitas y boneless — absorbe el aceite, se ve premium</div></div>
+        <span class="tag tag-g">Recomendado</span>
+      </div>
+      <div class="menu-item">
+        <div><div style="font-size:.85rem;font-weight:700">Papel encerado personalizado</div><div style="font-size:.7rem;color:var(--t3)">Con tu logo estampado — costo bajo, gran impacto visual</div></div>
+        <span class="tag tag-o">Económico</span>
+      </div>
+      <div class="menu-item">
+        <div><div style="font-size:.85rem;font-weight:700">Bolsas paper bag con logo</div><div style="font-size:.7rem;color:var(--t3)">Para llevar — fotografiables, refuerzan la marca</div></div>
+        <span class="tag tag-g">Viral</span>
+      </div>
+      <div class="menu-item">
+        <div><div style="font-size:.85rem;font-weight:700">Vasos de cartón sellados</div><div style="font-size:.7rem;color:var(--t3)">Para Coca de vidrio y Boing — evita derrames, se ve limpio</div></div>
+        <span class="tag tag-y">Funcional</span>
+      </div>
+      <div class="menu-item">
+        <div><div style="font-size:.85rem;font-weight:700">Salsas en sachets o mini tubs</div><div style="font-size:.7rem;color:var(--t3)">Sin necesidad de lavado — higiénico y controlado por porción</div></div>
+        <span class="tag tag-g">Sin agua</span>
+      </div>
+      <div class="menu-item">
+        <div><div style="font-size:.85rem;font-weight:700">Servilletas craft con logo</div><div style="font-size:.7rem;color:var(--t3)">Detalle de branding barato pero muy efectivo</div></div>
+        <span class="tag tag-o">Branding</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle y">💧 Solución sin agua corriente</div>
+    <div style="display:flex;flex-direction:column;gap:9px;font-size:.82rem">
+      <div style="padding:8px 0;border-bottom:1px solid var(--bord)"><strong style="color:var(--o)">Tinaco 500L + bomba manual</strong><div style="font-size:.7rem;color:var(--t3);margin-top:2px">Se llena con garrafones — suficiente para 1 día de operación</div></div>
+      <div style="padding:8px 0;border-bottom:1px solid var(--bord)"><strong style="color:var(--o)">Gel antibacterial + toallitas húmedas</strong><div style="font-size:.7rem;color:var(--t3);margin-top:2px">Para manos del personal — COFEPRIS lo acepta como alternativa</div></div>
+      <div style="padding:8px 0;border-bottom:1px solid var(--bord)"><strong style="color:var(--o)">Recipientes gastronómicos con tapa</strong><div style="font-size:.7rem;color:var(--t3);margin-top:2px">Llevar pollo marinado desde casa/cocina central — ya listo para freír</div></div>
+      <div style="padding:8px 0"><strong style="color:var(--o)">Guantes de látex por turno</strong><div style="font-size:.7rem;color:var(--t3);margin-top:2px">Cambio cada 2 horas — mantiene higiene sin necesitar lavado continuo</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle g">📱 Ideas para hacerse viral en Roma Norte</div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:.82rem">
+      <div style="color:var(--t2)">🎥 <strong>Video del crunch</strong> — El sonido del pollo al morderlo. En TikTok/Reels es oro.</div>
+      <div style="color:var(--t2)">📸 <strong>Packing fotogénico</strong> — Caja craft + papel encerado con logo + fondo de adoquín de Roma. Perfecto para Instagram.</div>
+      <div style="color:var(--t2)">🌶️ <strong>Salsas propias con nombre</strong> — "Salsa Roma", "Salsa Yucatán" — genera identidad y conversación.</div>
+      <div style="color:var(--t2)">📍 <strong>Google Maps y tags de ubicación</strong> — "Pollo frito Roma Norte" en cada post. El algoritmo hace el resto.</div>
+      <div style="color:var(--t2)">🕐 <strong>Horario estratégico</strong> — 12pm-3pm (comida) y 7pm-11pm (antojitos nocturnos) son los picos en Roma.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /scroll -->
+
+<!-- BOTTOM NAV -->
+<nav id="nav">
+  <div class="nb active" id="nb-dash" onclick="goTo('dash')"><span class="ico">📊</span><span>Inicio</span></div>
+  <div class="nb" id="nb-ahorro" onclick="goTo('ahorro')"><span class="ico">🐷</span><span>Ahorro</span></div>
+  <div class="nb" id="nb-ventas" onclick="goTo('ventas')"><span class="ico">🧾</span><span>Ventas</span></div>
+  <div class="nb" id="nb-pres" onclick="goTo('pres')"><span class="ico">💰</span><span>Presupto.</span></div>
+  <div class="nb" id="nb-check" onclick="goTo('check')"><span class="ico">✅</span><span>Checklist</span><span class="nbadge" id="ck-badge">0</span></div>
+</nav>
+</div><!-- /app -->
+
+<!-- MODALS -->
+<div class="mbg" id="m-pitem">
+  <div class="modal"><div class="drag"></div><div class="mtitle">AGREGAR ARTÍCULO</div>
+    <div class="fg"><label>Categoría</label><select id="pi-cat"></select></div>
+    <div class="fg"><label>Nombre</label><input type="text" id="pi-nom" placeholder="Ej: Tinaco 500L"></div>
+    <div class="fg"><label>Detalle</label><input type="text" id="pi-det" placeholder="Marca, características..."></div>
+    <div class="fr2">
+      <div class="fg"><label>Cantidad</label><input type="number" id="pi-can" value="1" inputmode="numeric"></div>
+      <div class="fg"><label>Precio unit. $</label><input type="number" id="pi-pre" placeholder="0" inputmode="numeric"></div>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-pitem')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="savePresItem()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="m-pedit">
+  <div class="modal"><div class="drag"></div><div class="mtitle">EDITAR ARTÍCULO</div>
+    <input type="hidden" id="pe-si"><input type="hidden" id="pe-ii">
+    <div class="fg"><label>Nombre</label><input type="text" id="pe-nom"></div>
+    <div class="fg"><label>Detalle</label><input type="text" id="pe-det"></div>
+    <div class="fr2">
+      <div class="fg"><label>Cantidad</label><input type="number" id="pe-can" inputmode="numeric"></div>
+      <div class="fg"><label>Precio unit. $</label><input type="number" id="pe-pre" inputmode="numeric"></div>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-danger" style="flex:1" onclick="delPresItem()">🗑 Eliminar</button>
+      <button class="btn btn-o" style="flex:2" onclick="savePresEdit()">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="m-pcat">
+  <div class="modal"><div class="drag"></div><div class="mtitle">NUEVA CATEGORÍA</div>
+    <div class="fg"><label>Nombre</label><input type="text" id="pc-nom" placeholder="Ej: Equipo especial"></div>
+    <div class="fg"><label>Color</label>
+      <select id="pc-col">
+        <option value="#F77F00">Naranja</option><option value="#E31E2D">Rojo</option>
+        <option value="#22C55E">Verde</option><option value="#1A3A5C">Azul</option>
+        <option value="#7B3F00">Café</option><option value="#4A1A5C">Morado</option>
+      </select>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-pcat')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="savePCat()">Crear</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="m-emp">
+  <div class="modal"><div class="drag"></div><div class="mtitle">AGREGAR PERSONA</div>
+    <div class="fr2">
+      <div class="fg"><label>Nombre</label><input type="text" id="me-nom"></div>
+      <div class="fg"><label>Sueldo/mes $</label><input type="number" id="me-sue" inputmode="numeric"></div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label>Rol</label>
+        <select id="me-pue"><option>Socio / Dueño</option><option>Cocinero</option><option>Cajero</option><option>Ayudante</option></select></div>
+      <div class="fg"><label>IMSS</label>
+        <select id="me-ims"><option value="no">Pendiente</option><option value="si">Inscrito</option></select></div>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-emp')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveEmp()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: INVENTARIO COMIDA -->
+<div class="mbg" id="m-inv-comida">
+  <div class="modal"><div class="drag"></div><div class="mtitle">🍗 INVENTARIO COMIDA</div>
+    <div class="fg"><label>Producto</label><input type="text" id="mic-nom" placeholder="Ej: Pollo pierna/muslo"></div>
+    <div class="fr2">
+      <div class="fg"><label>Categoría</label>
+        <select id="mic-cat"><option>Proteínas</option><option>Aceites</option><option>Condimentos</option><option>Bebidas</option><option>Empaques</option><option>Salsas</option><option>Otro</option></select></div>
+      <div class="fg"><label>Unidad</label>
+        <select id="mic-uni"><option>kg</option><option>litros</option><option>piezas</option><option>cajas</option><option>bolsas</option><option>botes</option></select></div>
+    </div>
+    <div class="fr3">
+      <div class="fg"><label>Stock hoy</label><input type="number" id="mic-stk" inputmode="numeric" placeholder="0"></div>
+      <div class="fg"><label>Mínimo</label><input type="number" id="mic-min" inputmode="numeric" placeholder="0"></div>
+      <div class="fg"><label>Costo $ unit.</label><input type="number" id="mic-cos" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="fg"><label>Proveedor</label><input type="text" id="mic-prov" placeholder="Ej: Central de Abastos"></div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-inv-comida')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveInvComida()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: INVENTARIO UTENSILIOS -->
+<div class="mbg" id="m-inv-util">
+  <div class="modal"><div class="drag"></div><div class="mtitle">🔪 UTENSILIO / EQUIPO</div>
+    <div class="fg"><label>Nombre</label><input type="text" id="miu-nom" placeholder="Ej: Freidora eléctrica"></div>
+    <div class="fr2">
+      <div class="fg"><label>Categoría</label>
+        <select id="miu-cat"><option>Cocina</option><option>Freidoras</option><option>Refrigeración</option><option>Corte</option><option>Limpieza</option><option>Seguridad</option><option>Servicio</option><option>Otro</option></select></div>
+      <div class="fg"><label>Estado</label>
+        <select id="miu-est"><option value="ok">✅ Bien</option><option value="rev">⚠️ Revisar</option><option value="rep">🔴 Reponer</option></select></div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label>Cantidad</label><input type="number" id="miu-cant" inputmode="numeric" value="1"></div>
+      <div class="fg"><label>Valor approx. $</label><input type="number" id="miu-val" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="fg"><label>Notas</label><input type="text" id="miu-nota" placeholder="Marca, condición, observaciones..."></div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-inv-util')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveInvUtil()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="m-inv">
+  <div class="modal"><div class="drag"></div><div class="mtitle">AGREGAR ARTÍCULO</div>
+    <div class="fg"><label>Artículo</label><input type="text" id="mi-nom"></div>
+    <div class="fr3">
+      <div class="fg"><label>Stock</label><input type="number" id="mi-stk" inputmode="numeric"></div>
+      <div class="fg"><label>Mínimo</label><input type="number" id="mi-min" inputmode="numeric"></div>
+      <div class="fg"><label>Costo $</label><input type="number" id="mi-cos" inputmode="numeric"></div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label>Categoría</label>
+        <select id="mi-cat"><option>Proteínas</option><option>Aceites</option><option>Condimentos</option><option>Bebidas</option><option>Empaques</option><option>Limpieza</option></select></div>
+      <div class="fg"><label>Unidad</label>
+        <select id="mi-uni"><option>kg</option><option>litros</option><option>piezas</option><option>cajas</option><option>bolsas</option></select></div>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-inv')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveInv()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="m-prov">
+  <div class="modal"><div class="drag"></div><div class="mtitle">AGREGAR PROVEEDOR</div>
+    <div class="fg"><label>Nombre/Empresa</label><input type="text" id="mp-nom"></div>
+    <div class="fr2">
+      <div class="fg"><label>Tipo</label>
+        <select id="mp-tip"><option>Pollo/Carnes</option><option>Bebidas</option><option>Aceites</option><option>Empaques</option><option>Otro</option></select></div>
+      <div class="fg"><label>Teléfono</label><input type="tel" id="mp-tel"></div>
+    </div>
+    <div class="fg"><label>Notas</label><textarea id="mp-not" placeholder="Precios, días de entrega, condiciones..."></textarea></div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-prov')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveProv()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="m-nota">
+  <div class="modal"><div class="drag"></div><div class="mtitle">NUEVA NOTA</div>
+    <div class="fg"><label>Título</label><input type="text" id="mn-tit" placeholder="Ej: Pendiente electricista"></div>
+    <div class="fg"><label>Contenido</label><textarea id="mn-con"></textarea></div>
+    <div class="fg"><label>Etiqueta</label>
+      <select id="mn-tag"><option value="urgente">🔴 Urgente</option><option value="pendiente">⏳ Pendiente</option><option value="idea">💡 Idea</option><option value="listo">✅ Listo</option><option value="info">ℹ️ Info</option></select></div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-nota')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveNota()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ARTÍCULO DE INVENTARIO -->
+<div class="mbg" id="m-art">
+  <div class="modal"><div class="drag"></div><div class="mtitle">ARTÍCULO</div>
+    <div class="fg"><label>Nombre del artículo</label><input type="text" id="ma-nom" placeholder="Ej: Cajas craft con ventana"></div>
+    <div class="fr2">
+      <div class="fg"><label>Categoría</label>
+        <select id="ma-cat">
+          <option>Equipo</option><option>Utensilios</option><option>Empaques</option>
+          <option>Papelería</option><option>Limpieza</option><option>Otro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Estado</label>
+        <select id="ma-est">
+          <option value="ok">✅ OK</option>
+          <option value="rev">⚠️ Revisar</option>
+          <option value="rep">🔴 Reponer</option>
+        </select>
+      </div>
+    </div>
+    <div class="fr3">
+      <div class="fg"><label>Cantidad</label><input type="number" id="ma-cant" inputmode="numeric" value="1"></div>
+      <div class="fg"><label>Mínimo</label><input type="number" id="ma-min" inputmode="numeric" placeholder="0"></div>
+      <div class="fg"><label>Costo unit. $</label><input type="number" id="ma-cos" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="fg"><label>Notas / observaciones</label><input type="text" id="ma-nota" placeholder="Marca, proveedor, observaciones..."></div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-art')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveArt()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: MATERIAL DE EMPAQUE -->
+<div class="mbg" id="m-material">
+  <div class="modal"><div class="drag"></div><div class="mtitle">AGREGAR MATERIAL</div>
+    <div class="fg"><label>Nombre del material</label>
+      <input type="text" id="mmat-nom" placeholder="Ej: Bolsa kraft con asa">
+    </div>
+    <div class="fg"><label>Descripción</label>
+      <input type="text" id="mmat-desc" placeholder="Ej: Bolsa para pedidos de 2+ órdenes">
+    </div>
+    <div class="fr3">
+      <div class="fg"><label>Costo unit. $</label>
+        <input type="number" id="mmat-costo" inputmode="decimal" placeholder="0.00" step="0.01">
+      </div>
+      <div class="fg"><label>Unidad</label>
+        <select id="mmat-unidad">
+          <option>pieza</option><option>hoja</option><option>set</option><option>rollo</option><option>caja</option>
+        </select>
+      </div>
+      <div class="fg"><label>Uds./orden</label>
+        <input type="number" id="mmat-porc" inputmode="decimal" placeholder="1" step="0.5" value="1">
+      </div>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-material')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveMateria()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: COSTO POR PRODUCTO -->
+<div class="mbg" id="m-costo">
+  <div class="modal"><div class="drag"></div><div class="mtitle">COSTO POR PRODUCTO</div>
+    <div class="fg"><label>Nombre del producto</label><input type="text" id="mc-nom" placeholder="Ej: Tiras de pollo (6 pzas)"></div>
+    <div class="fr2">
+      <div class="fg"><label>Precio de venta $</label><input type="number" id="mc-venta" inputmode="numeric" placeholder="0"></div>
+      <div class="fg"><label>Porciones por kg</label><input type="number" id="mc-porc" inputmode="numeric" placeholder="Ej: 4 órdenes/kg"></div>
+    </div>
+    <div class="ctitle" style="margin-top:8px">Ingredientes</div>
+    <div class="fr3">
+      <div class="fg"><label>Pollo $</label><input type="number" id="mc-pollo" inputmode="numeric" placeholder="0"></div>
+      <div class="fg"><label>Aceite $</label><input type="number" id="mc-aceite" inputmode="numeric" placeholder="0"></div>
+      <div class="fg"><label>Harina/cond. $</label><input type="number" id="mc-harina" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="ctitle" style="margin-top:4px">Materiales por orden</div>
+    <div class="fr3">
+      <div class="fg"><label>Caja/empaque $</label><input type="number" id="mc-caja" inputmode="numeric" placeholder="0"></div>
+      <div class="fg"><label>Servilletas $</label><input type="number" id="mc-serv" inputmode="numeric" placeholder="0"></div>
+      <div class="fg"><label>Salsa/otros $</label><input type="number" id="mc-otros" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-costo')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveCosto()">Calcular y guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RECETA -->
+<div class="mbg" id="m-receta">
+  <div class="modal"><div class="drag"></div><div class="mtitle">NUEVA RECETA</div>
+    <div class="fg"><label>Nombre de la receta</label><input type="text" id="mr-nom" placeholder="Ej: Marinado de pollo"></div>
+    <div class="fr2">
+      <div class="fg"><label>Categoría</label>
+        <select id="mr-cat">
+          <option>Marinado</option><option>Empanizado</option><option>Fritura</option>
+          <option>Salsa</option><option>Guarnición</option><option>Limpieza</option><option>Otro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Tiempo aprox.</label><input type="text" id="mr-tiempo" placeholder="Ej: 12 hrs / 5 min"></div>
+    </div>
+    <div class="fg"><label>Ingredientes (uno por línea: cantidad + ingrediente)</label>
+      <textarea id="mr-ing" placeholder="Ej:&#10;1 kg pollo pierna/muslo&#10;2 cdas sal&#10;1 cda ajo en polvo&#10;1 cda paprika&#10;½ taza agua fría"></textarea>
+    </div>
+    <div class="fg"><label>Pasos del procedimiento (uno por línea)</label>
+      <textarea id="mr-pasos" placeholder="Ej:&#10;1. Limpiar el pollo quitando exceso de grasa&#10;2. Mezclar sal, ajo, paprika con agua fría&#10;3. Sumergir el pollo en la mezcla&#10;4. Refrigerar tapado por mínimo 12 horas"></textarea>
+    </div>
+    <div class="fg"><label>Temperatura y tiempo de fritura</label>
+      <input type="text" id="mr-temp" placeholder="Ej: 175°C por 12-14 minutos hasta dorar"></div>
+    <div class="fg"><label>Notas importantes</label>
+      <input type="text" id="mr-notas" placeholder="Ej: COFEPRIS — temperatura mínima interna 74°C"></div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-receta')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveReceta()">Guardar receta</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ESTACIÓN DE TRABAJO -->
+<div class="mbg" id="m-estacion">
+  <div class="modal"><div class="drag"></div><div class="mtitle">ESTACIÓN DE TRABAJO</div>
+    <div class="fg"><label>Nombre de la estación</label><input type="text" id="me2-nom" placeholder="Ej: Estación 1 — Corte y limpieza"></div>
+    <div class="fr2">
+      <div class="fg"><label>Responsable</label>
+        <select id="me2-resp">
+          <option>🍗 Cons</option><option>🎨 Ana</option><option>🛠️ Martín</option><option>Cocinero</option><option>Cajero</option><option>Ayudante</option>
+        </select>
+      </div>
+      <div class="fg"><label>Turno</label>
+        <select id="me2-turno">
+          <option>Apertura</option><option>Servicio</option><option>Cierre</option><option>Todo el día</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>Equipo necesario en esta estación</label>
+      <input type="text" id="me2-equipo" placeholder="Ej: Cuchillo chef, tabla amarilla, tazón inox, guantes"></div>
+    <div class="fg"><label>Tareas / pasos de esta estación (uno por línea)</label>
+      <textarea id="me2-tareas" placeholder="Ej:&#10;1. Verificar temperatura del refrigerador&#10;2. Sacar el pollo marinado&#10;3. Limpiar exceso de marinado&#10;4. Porcionar según receta estandarizada&#10;5. Colocar en charola lista para empanizar"></textarea>
+    </div>
+    <div class="fg"><label>Checklist de apertura de esta estación</label>
+      <textarea id="me2-check" placeholder="Ej:&#10;☐ Mesa limpia y desinfectada&#10;☐ Cuchillos afilados&#10;☐ Guantes disponibles&#10;☐ Tabla de corte en su lugar"></textarea>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-estacion')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveEstacion()">Guardar estación</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="m-prod">
+  <div class="modal"><div class="drag"></div><div class="mtitle">AGREGAR AL MENÚ</div>
+    <div class="fg"><label>Producto</label><input type="text" id="prod-nom" placeholder="Ej: Tiras de pollo (6 pzas)"></div>
+    <div class="fr2">
+      <div class="fg"><label>Precio venta $</label><input type="number" id="prod-pre" inputmode="numeric"></div>
+      <div class="fg"><label>Costo producción $</label><input type="number" id="prod-cos" inputmode="numeric"></div>
+    </div>
+    <div class="mactions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-prod')">Cancelar</button>
+      <button class="btn btn-o" style="flex:2" onclick="saveProd()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// STORAGE
+// ══════════════════════════════════════════════════
+const SK='polloRomaNorte_v1';
+let DATA=load(), saveTimer=null;
+function uid(){return Math.random().toString(36).slice(2,8)}
+function fmt(n){return '$'+Math.round(n||0).toLocaleString('es-MX')}
+function today(){return new Date().toISOString().slice(0,10)}
+
+function defaultData(){
+  return{
+    presupuesto:[
+      {id:'p1',titulo:'⚡ Instalación eléctrica (PRIORIDAD #1)',color:'#E31E2D',items:[
+        {n:'Revisión y refuerzo instalación eléctrica del puesto',d:'Las freidoras eléctricas consumen mucho — verificar que aguante',c:1,p:3500},
+        {n:'Tablero eléctrico nuevo o ampliación',d:'Para soportar 2 freidoras eléctricas simultáneas',c:1,p:2500},
+        {n:'Cableado de alta capacidad + tomacorrientes',d:'Calibre adecuado para freidoras',c:1,p:1800},
+      ]},
+      {id:'p2',titulo:'💧 Solución de agua (sin toma corriente)',color:'#1A3A5C',items:[
+        {n:'Tinaco o contenedor 300-500L',d:'Para almacenar agua — llenar con garrafones',c:1,p:1200},
+        {n:'Bomba manual o de pie',d:'Para jabonear y enjuagar utensilios',c:1,p:450},
+        {n:'Garrafones 20L (primera carga)',d:'Agua para inicio de operaciones',c:10,p:45},
+        {n:'Jabón antibacterial industrial + dispensador',d:'Para manos del personal — COFEPRIS',c:2,p:180},
+        {n:'Toallitas húmedas industriales (caja)',d:'Alternativa de higiene sin agua',c:3,p:120},
+        {n:'Guantes de látex desechables (caja x100)',d:'Cambio cada turno',c:5,p:95},
+      ]},
+      {id:'p3',titulo:'🍳 Equipo de cocina (ya tienes freidoras)',color:'#3D1C02',items:[
+        {n:'Refrigerador pequeño (60-80cm)',d:'Cabe en el puesto — para producto del día',c:1,p:5500},
+        {n:'Congelador pequeño tipo cofre',d:'Para reserva de pollo — exterior del puesto',c:1,p:4800},
+        {n:'Mesa de trabajo acero inox o aluminio',d:'Para preparación — cabe en el puesto',c:1,p:2200},
+        {n:'Escurridor / rejilla de pollo',d:'Para reposar pollo después de freír',c:2,p:280},
+        {n:'Tazones de acero inox grandes',d:'Para marinar y enharinar',c:3,p:180},
+      ]},
+      {id:'p4',titulo:'🎨 Acondicionamiento del puesto',color:'#7B3F00',items:[
+        {n:'Pintura y decoración del puesto',d:'Ya tiene base de heladería — solo redecorar',c:1,p:1500},
+        {n:'Letreros y menú impreso / lona',d:'Menú visible desde la calle',c:1,p:1200},
+        {n:'Iluminación extra (LED)',d:'Para horario nocturno en Roma Norte',c:1,p:800},
+      ]},
+      {id:'p5',titulo:'👕 Uniformes y presentación',color:'#2D6A4F',items:[
+        {n:'Delantales y gorras (3 socios)',d:'Imagen uniforme del equipo',c:3,p:350},
+        {n:'Playeras con logo del negocio',d:'2 por persona',c:6,p:180},
+      ]},
+      {id:'p6',titulo:'📦 Packing e imagen',color:'#4A1A5C',items:[
+        {n:'Cajas craft con ventana (500 pzas)',d:'Para tiras, alitas y boneless — absorbe aceite',c:1,p:850},
+        {n:'Papel encerado personalizado (rollo)',d:'Con logo del negocio',c:3,p:320},
+        {n:'Bolsas paper bag con logo (250 pzas)',d:'Para llevar — fotografiables',c:1,p:480},
+        {n:'Servilletas craft con logo (1000 pzas)',d:'Detalle de branding económico',c:1,p:280},
+        {n:'Sachets de salsas (250 pzas)',d:'Sin necesidad de lavado de recipientes',c:2,p:150},
+      ]},
+      {id:'p7',titulo:'📋 Papelería y operación',color:'#5C2D00',items:[
+        {n:'Comandas (talonarios)',d:'Para registro de pedidos — varias copias',c:5,p:45},
+        {n:'Plumas y marcadores',d:'',c:1,p:80},
+        {n:'Cuaderno de registro / bitácora',d:'Para notas diarias y control',c:2,p:55},
+        {n:'Calculadora',d:'',c:1,p:120},
+        {n:'Caja chica inicial',d:'Para cambio de billetes grandes',c:1,p:500},
+      ]},
+      {id:'p8',titulo:'🛒 Primer inventario de producción',color:'#1A4A3A',items:[
+        {n:'Pollo (primera semana ~30kg)',d:'Central de Abastos ~$50/kg — piernas y muslos para tiras',c:1,p:1500},
+        {n:'Aceite vegetal (botes 20L x3)',d:'~$280/bote en Central de Abastos',c:3,p:280},
+        {n:'Harina de trigo y condimentos',d:'Sazonador, ajo, pimienta, paprika, sal',c:1,p:650},
+        {n:'Refrescos — primera carga',d:'Coca de vidrio y Boing — contactar distribuidor',c:1,p:1200},
+        {n:'Empaques primera carga',d:'Ya incluidos arriba en packing',c:1,p:0},
+      ]},
+      {id:'p9',titulo:'🛡️ Colchón financiero (2 meses)',color:'#1A3A5C',items:[
+        {n:'Renta 2 meses',d:'$10,000/mes ya confirmado',c:2,p:10000},
+        {n:'Fondo operativo mes 1',d:'Compras, imprevistos, emergencias',c:1,p:8000},
+        {n:'Fondo nómina/socios mes 1',d:'Mientras arrancan ventas',c:1,p:9000},
+      ]},
+    ],
+    gastos:[
+      {id:'g1',titulo:'🏠 Renta y servicios',color:'#1A3A5C',items:[
+        {n:'Renta del puesto',d:'Ya confirmado $10,000/mes',m:10000},
+        {n:'Luz (CFE)',d:'Freidoras eléctricas = consumo ALTO. Estima $2,500-4,000/mes',m:3500},
+        {n:'Internet (datos móviles)',d:'Para pagos QR y redes sociales',m:300},
+        {n:'Agua (garrafones)',d:'~8-10 garrafones por día operativo',m:800},
+      ]},
+      {id:'g2',titulo:'👥 Socios / Nómina',color:'#3D1C02',items:[
+        {n:'Reparto entre 3 socios',d:'A definir según ventas — estimado arranque',m:18000},
+      ]},
+      {id:'g3',titulo:'🍗 Insumos (variable)',color:'#2D6A4F',items:[
+        {n:'Pollo semanal (~40kg/semana)',d:'~$50/kg Central de Abastos x 4 semanas',m:8000},
+        {n:'Aceite vegetal',d:'~2-3 botes de 20L por semana',m:2800},
+        {n:'Harina, condimentos y marinada',d:'',m:1200},
+        {n:'Refrescos (Coca vidrio + Boing)',d:'Reposición semanal',m:3500},
+        {n:'Empaques y packing',d:'Cajas, bolsas, papel, servilletas',m:1800},
+      ]},
+      {id:'g4',titulo:'🔧 Operación',color:'#5C2D00',items:[
+        {n:'Mantenimiento freidoras eléctricas',d:'Limpieza profunda y revisión eléctrica mensual',m:600},
+        {n:'Papelería y consumibles',d:'Comandas, marcadores, guantes',m:400},
+        {n:'Transporte a Central de Abastos',d:'2x semana para compras',m:500},
+        {n:'Imprevistos (fondo)',d:'5% de operación',m:1500},
+      ]},
+    ],
+    checklist:[
+      {cat:'⚡ Eléctrico (URGENTE)',items:[
+        {id:'c1',t:'Verificar que la instalación aguante 2 freidoras eléctricas',n:'Llamar a un electricista ANTES de conectar — riesgo de cortocircuito',done:false},
+        {id:'c2',t:'Instalar tablero o circuito dedicado para freidoras',n:'',done:false},
+        {id:'c3',t:'Revisar el contador de luz — posible cambio de tarifa',n:'CFE tarifa comercial — puede ser costosa',done:false},
+      ]},
+      {cat:'💧 Agua y sanidad',items:[
+        {id:'c4',t:'Comprar tinaco o contenedor 300-500L',n:'Solución para operar sin toma de agua',done:false},
+        {id:'c5',t:'Establecer rutina de llenado diario de garrafones',n:'',done:false},
+        {id:'c6',t:'Aviso de funcionamiento COFEPRIS (ya tienen licencia)',n:'Verificar si aplica para puesto de calle con alimentos',done:false},
+        {id:'c7',t:'Protocolo de higiene sin agua corriente definido',n:'Guantes, gel antibacterial, toallitas — por turno',done:false},
+      ]},
+      {cat:'✅ Ya tienen',items:[
+        {id:'c8',t:'Licencia de funcionamiento',n:'',done:true},
+        {id:'c9',t:'4 mesas con sillas',n:'',done:true},
+        {id:'c10',t:'2 freidoras eléctricas',n:'Pendiente verificar instalación eléctrica',done:true},
+        {id:'c11',t:'Letrero luminoso',n:'',done:true},
+        {id:'c12',t:'Utensilios de cocina (cuchillos, tijeras, tapetes)',n:'',done:true},
+        {id:'c13',t:'Cuenta empresarial Sam\'s Club',n:'',done:true},
+        {id:'c14',t:'Puesto semiacondicionado (base de heladería)',n:'',done:true},
+      ]},
+      {cat:'🍳 Equipo pendiente',items:[
+        {id:'c15',t:'Refrigerador pequeño comprado e instalado',n:'Que quepa en el puesto',done:false},
+        {id:'c16',t:'Congelador pequeño comprado e instalado',n:'',done:false},
+        {id:'c17',t:'Mesa de trabajo instalada',n:'',done:false},
+      ]},
+      {cat:'🎨 Imagen y packing',items:[
+        {id:'c18',t:'Logo y nombre del negocio definidos',n:'Antes de imprimir nada',done:false},
+        {id:'c19',t:'Cajas craft y packing ordenado',n:'Mínimo 500 pzas para arrancar',done:false},
+        {id:'c20',t:'Uniformes listos (3 socios)',n:'',done:false},
+        {id:'c21',t:'Menú definitivo impreso / lona',n:'Solo tiras, alitas, boneless + bebidas',done:false},
+      ]},
+      {cat:'📣 Redes y marketing',items:[
+        {id:'c22',t:'Perfil de Instagram y TikTok creados',n:'Con nombre del negocio antes de abrir',done:false},
+        {id:'c23',t:'Google Maps registrado',n:'"Pollo frito Roma Norte" — gratuito y muy efectivo',done:false},
+        {id:'c24',t:'Primeras fotos profesionales del menú',n:'El día de apertura con el packing nuevo',done:false},
+      ]},
+      {cat:'📦 Proveedores',items:[
+        {id:'c25',t:'Proveedor de pollo en Central de Abastos confirmado',n:'Pedir precio de pierna/muslo y pechuga por mayor',done:false},
+        {id:'c26',t:'Distribuidor de Coca vidrio y Boing contactado',n:'Preguntar por crédito a 7 días',done:false},
+        {id:'c27',t:'Proveedor de empaques y packing personalizado',n:'Mínimo 2 cotizaciones',done:false},
+      ]},
+      {cat:'💰 Financiero',items:[
+        {id:'c28',t:'Inversión inicial recolectada entre los 3 socios',n:'Meta: $40,000-$70,000 MXN',done:false},
+        {id:'c29',t:'Contrato entre socios firmado',n:'Define % de ganancia, responsabilidades y cómo salir',done:false},
+        {id:'c30',t:'Cuenta bancaria del negocio abierta',n:'Separar finanzas personales de las del negocio',done:false},
+      ]},
+    ],
+    ahorro:{historial:[]},
+    empleados:[
+      {id:uid(),nombre:'Socio 1',puesto:'Socio / Dueño',sueldo:6000,imss:'no'},
+      {id:uid(),nombre:'Socio 2',puesto:'Socio / Dueño',sueldo:6000,imss:'no'},
+      {id:uid(),nombre:'Socio 3',puesto:'Socio / Dueño',sueldo:6000,imss:'no'},
+    ],
+    ventas:[],
+    aportaciones:[
+      {id:uid(),quien:'ana',cat:'Renta / depósito',desc:'Depósito de renta del puesto — Av. Yucatán, Roma Norte',fecha:'2026-06-09',monto:10000,comprobante:'Efectivo'},
+    ],
+    inventario:[
+      {id:uid(),n:'Pollo (pierna/muslo)',cat:'Proteínas',stock:0,min:15,unit:'kg',costo:50},
+      {id:uid(),n:'Aceite vegetal 20L',cat:'Aceites',stock:0,min:2,unit:'botes',costo:280},
+      {id:uid(),n:'Harina de trigo',cat:'Condimentos',stock:0,min:5,unit:'kg',costo:18},
+      {id:uid(),n:'Refrescos Coca vidrio',cat:'Bebidas',stock:0,min:24,unit:'pzas',costo:14},
+      {id:uid(),n:'Boing 350ml',cat:'Bebidas',stock:0,min:24,unit:'pzas',costo:9},
+      {id:uid(),n:'Cajas craft',cat:'Empaques',stock:0,min:100,unit:'pzas',costo:1.7},
+    ],
+    invComida:[
+      {id:uid(),n:'Pollo pierna/muslo',cat:'Proteínas',stock:0,min:15,unit:'kg',costo:50,prov:'Central de Abastos'},
+      {id:uid(),n:'Pollo pechuga (boneless)',cat:'Proteínas',stock:0,min:5,unit:'kg',costo:70,prov:'Central de Abastos'},
+      {id:uid(),n:'Alitas de pollo',cat:'Proteínas',stock:0,min:5,unit:'kg',costo:60,prov:'Central de Abastos'},
+      {id:uid(),n:'Aceite vegetal 20L',cat:'Aceites',stock:0,min:2,unit:'botes',costo:280,prov:'Sams Club'},
+      {id:uid(),n:'Harina de trigo',cat:'Condimentos',stock:0,min:5,unit:'kg',costo:18,prov:'Sams Club'},
+      {id:uid(),n:'Sazonador y especias',cat:'Condimentos',stock:0,min:1,unit:'kg',costo:60,prov:'Sams Club'},
+      {id:uid(),n:'Coca-Cola vidrio 355ml',cat:'Bebidas',stock:0,min:24,unit:'pzas',costo:14,prov:'Distribuidor Coca'},
+      {id:uid(),n:'Boing 350ml',cat:'Bebidas',stock:0,min:24,unit:'pzas',costo:9,prov:'Distribuidor'},
+      {id:uid(),n:'Agua natural 500ml',cat:'Bebidas',stock:0,min:12,unit:'pzas',costo:6,prov:'Sams Club'},
+      {id:uid(),n:'Cajas craft con ventana',cat:'Empaques',stock:0,min:100,unit:'pzas',costo:1.7,prov:'Proveedor empaques'},
+      {id:uid(),n:'Bolsas paper bag',cat:'Empaques',stock:0,min:50,unit:'pzas',costo:2.5,prov:'Proveedor empaques'},
+      {id:uid(),n:'Papel encerado (rollo)',cat:'Empaques',stock:0,min:1,unit:'rollos',costo:120,prov:'Sams Club'},
+      {id:uid(),n:'Sachets de salsa',cat:'Salsas',stock:0,min:100,unit:'pzas',costo:0.8,prov:'Por definir'},
+      {id:uid(),n:'Garrafones de agua 20L',cat:'Otro',stock:0,min:5,unit:'pzas',costo:45,prov:'Purificadora'},
+    ],
+    invUtensilios:[
+      {id:uid(),n:'Freidora eléctrica',cat:'Freidoras',cant:2,val:3500,est:'ok',nota:'Ya las tienen — verificar instalación eléctrica'},
+      {id:uid(),n:'Cuchillos de chef',cat:'Corte',cant:2,val:350,est:'ok',nota:''},
+      {id:uid(),n:'Tijeras para pollo',cat:'Corte',cant:2,val:150,est:'ok',nota:'Para limpiar alitas y tiras'},
+      {id:uid(),n:'Tablas de corte',cat:'Cocina',cant:3,val:120,est:'ok',nota:'Colores: roja=carne, amarilla=pollo, verde=vegetales'},
+      {id:uid(),n:'Tazones de acero inox',cat:'Cocina',cant:4,val:180,est:'ok',nota:'Para marinado y empanizado'},
+      {id:uid(),n:'Pinzas de cocina',cat:'Cocina',cant:3,val:85,est:'ok',nota:''},
+      {id:uid(),n:'Tapetes antiderrapantes',cat:'Seguridad',cant:2,val:300,est:'ok',nota:'Ya los tienen'},
+      {id:uid(),n:'Letrero luminoso',cat:'Servicio',cant:1,val:3500,est:'ok',nota:'Ya lo tienen'},
+      {id:uid(),n:'4 mesas con sillas',cat:'Servicio',cant:4,val:1200,est:'ok',nota:'Ya las tienen'},
+      {id:uid(),n:'Escurridor / rejilla de pollo',cat:'Cocina',cant:2,val:220,est:'rev',nota:'Comprar — para reposar pollo después de freír'},
+      {id:uid(),n:'Termómetro de cocina digital',cat:'Cocina',cant:1,val:250,est:'rep',nota:'COMPRAR — 74°C mínimo en pollo'},
+      {id:uid(),n:'Báscula digital',cat:'Cocina',cant:1,val:350,est:'rep',nota:'COMPRAR — para porcionar y controlar costos'},
+      {id:uid(),n:'Tinaco o contenedor 300L',cat:'Otro',cant:1,val:900,est:'rep',nota:'COMPRAR — solución de agua sin toma corriente'},
+      {id:uid(),n:'Guantes de horno',cat:'Seguridad',cant:2,val:120,est:'rep',nota:'COMPRAR — para manejo de freidoras calientes'},
+    ],
+    proveedores:[
+      {id:uid(),n:'Central de Abastos CDMX',tipo:'Pollo/Carnes',tel:'55-5694-0000',notas:'Iztapalapa. Pollo entero ~$50/kg. Abrir L-S desde las 4am. Pedir precio de pierna con muslo.'},
+      {id:uid(),n:'Sam\'s Club (cuenta empresarial)',tipo:'Varios',tel:'',notas:'Ya tienen cuenta. Buenos precios en aceite, harinas y refrescos a granel.'},
+    ],
+    notas:[
+      {id:uid(),tit:'⚡ URGENTE: Electricista antes de abrir',con:'Las freidoras eléctricas pueden sobrecargar la instalación del puesto. Contratar electricista para revisar y reforzar ANTES de conectar cualquier equipo. Costo estimado $3,000-6,000 MXN.',tag:'urgente',fecha:today()},
+      {id:uid(),tit:'💧 Plan de agua diario',con:'Sin toma de agua corriente necesitas:\n- Tinaco 300L + garrafones para llenado\n- 8-10 garrafones por día de operación (~$360/día)\n- Gel antibacterial + guantes por turno\n- Toallitas para limpiar superficies',tag:'pendiente',fecha:today()},
+      {id:uid(),tit:'🍗 Menú recomendado para Roma Norte',con:'SIMPLE Y RENTABLE:\n• Tiras de pollo (6 pzas) — $80-90\n• Alitas BBQ (6 pzas) — $90-100\n• Boneless (8 pzas) — $85-95\n• Chicken Burger — $90 (agregar cuando estabilicen)\n• Coca-Cola vidrio 355ml — $30\n• Boing 350ml — $20\n• Agua natural — $15\n\nTICKET PROMEDIO ESPERADO: $110-130',tag:'idea',fecha:today()},
+      {id:uid(),tit:'🤝 Acuerdo entre socios',con:'DEFINIR ANTES DE ABRIR:\n1. ¿Cómo se reparten ganancias? (¿partes iguales?)\n2. ¿Quién pone cuánto de inversión?\n3. ¿Cuántas horas trabaja cada quien?\n4. ¿Qué pasa si uno quiere salir?\n5. ¿Hay sueldo fijo o solo reparto de utilidades?\n\nFirmar contrato aunque sean amigos/familia.',tag:'urgente',fecha:today()},
+    ],
+    productos:[
+      // TIRAS (precio pendiente — calcularlo en Costos por pieza)
+      {nom:'Tiras de pollo — 6 pzas 🔲 PRECIO POR DEFINIR',pre:0,cos:0,cnt:0},
+      // ALITAS
+      {nom:'Alitas — 6 pzas',pre:109,cos:38,cnt:0},
+      {nom:'Alitas — 12 pzas',pre:209,cos:72,cnt:0},
+      {nom:'Alitas — 18 pzas',pre:319,cos:108,cnt:0},
+      {nom:'Alitas — 24 pzas',pre:429,cos:144,cnt:0},
+      {nom:'Alitas — 35 pzas',pre:633,cos:210,cnt:0},
+      // BONELESS
+      {nom:'Boneless — 6 pzas',pre:109,cos:38,cnt:0},
+      {nom:'Boneless — 12 pzas',pre:199,cos:72,cnt:0},
+      {nom:'Boneless — 18 pzas',pre:319,cos:108,cnt:0},
+      {nom:'Boneless — 24 pzas',pre:429,cos:144,cnt:0},
+      {nom:'Boneless — 35 pzas',pre:600,cos:210,cnt:0},
+      // PAPAS FRANCESAS
+      {nom:'Papas francesa — Extra chica',pre:49,cos:12,cnt:0},
+      {nom:'Papas francesa — Chica',pre:79,cos:18,cnt:0},
+      {nom:'Papas francesa — Grande',pre:109,cos:28,cnt:0},
+      {nom:'Papas francesa — Extra grande',pre:189,cos:52,cnt:0},
+      // PAPAS CAMOTE
+      {nom:'Papas camote — Extra chica',pre:59,cos:14,cnt:0},
+      {nom:'Papas camote — Chica',pre:89,cos:22,cnt:0},
+      {nom:'Papas camote — Grande',pre:119,cos:32,cnt:0},
+      {nom:'Papas camote — Extra grande',pre:199,cos:58,cnt:0},
+      // BEBIDAS
+      {nom:'Coca-Cola vidrio 355ml',pre:30,cos:14,cnt:0},
+      {nom:'Boing 350ml',pre:20,cos:9,cnt:0},
+      // EXTRAS
+      {nom:'Extra salsa',pre:10,cos:2,cnt:0},
+      {nom:'Más ranch (+)',pre:15,cos:4,cnt:0},
+      {nom:'Extra vegetales',pre:15,cos:5,cnt:0},
+    ],
+  };
+}
+
+function load(){
+  try{const r=localStorage.getItem(SK);if(r)return JSON.parse(r);}catch(e){}
+  return defaultData();
+}
+function save(){
+  const dot=document.getElementById('save-dot'),txt=document.getElementById('save-txt');
+  if(dot)dot.className='saving';
+  if(txt)txt.textContent='Guardando...';
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{localStorage.setItem(SK,JSON.stringify(DATA));}catch(e){}
+    if(dot)dot.className='';
+    if(txt)txt.textContent='Guardado ✓';
+  },400);
+}
+
+// ══════════════════════════════════════════════════
+// NAVEGACIÓN
+// ══════════════════════════════════════════════════
+const PAGES={dash:'pg-dash',ahorro:'pg-ahorro',pres:'pg-pres',ventas:'pg-ventas',check:'pg-check',mas:'pg-mas',gastos:'pg-gastos',packing:'pg-packing',socios:'pg-socios'};
+const NAVMAP={dash:'nb-dash',ahorro:'nb-ahorro',ventas:'nb-ventas',pres:'nb-pres',check:'nb-check'};
+let curPage='dash';
+
+function goTo(pg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(n=>n.classList.remove('active'));
+  const pageEl=document.getElementById(PAGES[pg]);
+  if(pageEl)pageEl.classList.add('active');
+  const navEl=NAVMAP[pg]?document.getElementById(NAVMAP[pg]):null;
+  if(navEl)navEl.classList.add('active');
+  curPage=pg;
+  document.getElementById('scroll').scrollTo(0,0);
+  renderPage(pg);
+}
+function showSub(s){
+  ['emp','inv','inv-comida','inv-utensilios','prov','notas','inv-articulos','costos','costo-material','recetas','estaciones'].forEach(x=>{const el=document.getElementById('sub-'+x);if(el)el.style.display='none';});
+  const el=document.getElementById('sub-'+s);if(el)el.style.display='block';
+  renderSub(s);
+}
+function hideSub(s){const el=document.getElementById('sub-'+s);if(el)el.style.display='none';}
+function renderSub(s){
+  if(s==='emp')renderEmp();
+  else if(s==='inv')renderInv();
+  else if(s==='inv-comida')renderInvComida();
+  else if(s==='inv-utensilios')renderInvUtil();
+  else if(s==='prov')renderProv();
+  else if(s==='notas')renderNotas();
+  else if(s==='inv-articulos')renderInvArticulos();
+  else if(s==='costos')renderCostos();
+  else if(s==='costo-material')renderMaterial();
+  else if(s==='recetas')renderRecetas();
+  else if(s==='estaciones')renderEstaciones();
+}
+function openModalInvComida(){openModal('m-inv-comida');}
+function openModalInvUtil(){openModal('m-inv-util');}
+
+// ── INVENTARIO COMIDA ──────────────────────────────
+function renderInvComida(){
+  const items=DATA.invComida||[];
+  const el=document.getElementById('inv-comida-list');if(!el)return;
+  const agotados=items.filter(i=>i.stock<=0).length;
+  const bajos=items.filter(i=>i.stock>0&&i.stock<=i.min).length;
+  let html=`<div style="display:flex;gap:8px;margin-bottom:10px">
+    <div class="stat r" style="flex:1;padding:9px 10px"><div class="sl">Agotados</div><div class="sv">${agotados}</div></div>
+    <div class="stat" style="flex:1;padding:9px 10px;border-color:rgba(247,127,0,.3)"><div class="sl" style="color:var(--t3)">Stock bajo</div><div class="sv" style="color:var(--o)">${bajos}</div></div>
+    <div class="stat g" style="flex:1;padding:9px 10px"><div class="sl">OK</div><div class="sv">${items.length-agotados-bajos}</div></div>
+  </div>`;
+  const cats=[...new Set(items.map(i=>i.cat))];
+  cats.forEach(cat=>{
+    const citems=items.filter(i=>i.cat===cat);
+    html+=`<div style="margin-bottom:10px">
+      <div style="font-size:.68rem;font-weight:700;color:var(--o);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">${cat}</div>`;
+    citems.forEach((it,idx)=>{
+      const realIdx=items.indexOf(it);
+      const est=it.stock<=0?['var(--danger)','🚨 AGOTADO']:it.stock<=it.min?['var(--o)','⚠️ Bajo']:['var(--gc)','✓ OK'];
+      html+=`<div style="display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bord)">
+        <div>
+          <div style="font-size:.82rem;font-weight:600">${it.n}</div>
+          <div style="font-size:.63rem;color:var(--t3)">${it.prov||''} · $${it.costo}/${it.unit}</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:.6rem;color:var(--t3);margin-bottom:2px">Stock / Mín</div>
+          <input type="number" value="${it.stock}" min="0" style="background:rgba(0,0,0,.3);border:1px solid var(--bord2);color:var(--y);padding:4px 6px;border-radius:5px;font-family:'DM Mono';font-size:.78rem;text-align:center;width:54px;outline:none" oninput="DATA.invComida[${realIdx}].stock=+this.value;save()">
+          <div style="font-size:.6rem;color:var(--t3);margin-top:1px">mín:${it.min}</div>
+        </div>
+        <div style="text-align:center">
+          <span style="font-size:.65rem;font-weight:700;color:${est[0]}">${est[1]}</span><br>
+          <button onclick="DATA.invComida.splice(${realIdx},1);save();renderInvComida()" style="background:none;border:none;color:var(--t3);font-size:.75rem;cursor:pointer;margin-top:3px">🗑</button>
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  el.innerHTML=html||'<div class="empty"><span class="eico">🍗</span>Sin artículos</div>';
+}
+
+function saveInvComida(){
+  const n=document.getElementById('mic-nom').value.trim();if(!n)return;
+  if(!DATA.invComida)DATA.invComida=[];
+  DATA.invComida.push({id:uid(),n,cat:document.getElementById('mic-cat').value,stock:+document.getElementById('mic-stk').value||0,min:+document.getElementById('mic-min').value||0,unit:document.getElementById('mic-uni').value,costo:+document.getElementById('mic-cos').value||0,prov:document.getElementById('mic-prov').value});
+  document.getElementById('mic-nom').value='';save();closeModal('m-inv-comida');renderInvComida();
+}
+
+// ── INVENTARIO UTENSILIOS ──────────────────────────
+const EST_COLORS={ok:'var(--gc)',rev:'var(--o)',rep:'var(--danger)'};
+const EST_LABELS={ok:'✅ Bien',rev:'⚠️ Revisar',rep:'🔴 Reponer'};
+
+function renderInvUtil(){
+  const items=DATA.invUtensilios||[];
+  const el=document.getElementById('inv-util-list');if(!el)return;
+  const reponer=items.filter(i=>i.est==='rep').length;
+  const revisar=items.filter(i=>i.est==='rev').length;
+  let html=`<div style="display:flex;gap:8px;margin-bottom:10px">
+    <div class="stat r" style="flex:1;padding:9px 10px"><div class="sl">Reponer</div><div class="sv">${reponer}</div></div>
+    <div class="stat" style="flex:1;padding:9px 10px;border-color:rgba(247,127,0,.3)"><div class="sl" style="color:var(--t3)">Revisar</div><div class="sv" style="color:var(--o)">${revisar}</div></div>
+    <div class="stat g" style="flex:1;padding:9px 10px"><div class="sl">OK</div><div class="sv">${items.length-reponer-revisar}</div></div>
+  </div>`;
+  const cats=[...new Set(items.map(i=>i.cat))];
+  cats.forEach(cat=>{
+    const citems=items.filter(i=>i.cat===cat);
+    html+=`<div style="margin-bottom:10px">
+      <div style="font-size:.68rem;font-weight:700;color:var(--o);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">${cat}</div>`;
+    citems.forEach(it=>{
+      const realIdx=items.indexOf(it);
+      html+=`<div style="display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bord)">
+        <div>
+          <div style="font-size:.82rem;font-weight:600">${it.n} <span style="font-family:'DM Mono';font-size:.7rem;color:var(--t3)">x${it.cant}</span></div>
+          ${it.nota?`<div style="font-size:.63rem;color:var(--t3)">${it.nota}</div>`:''}
+          <div style="font-size:.63rem;color:var(--t3)">Valor: ${fmt(it.val||0)}</div>
+        </div>
+        <select style="background:rgba(0,0,0,.3);border:1px solid var(--bord2);color:${EST_COLORS[it.est]||'var(--y)'};padding:4px 6px;border-radius:5px;font-size:.72rem;outline:none;-webkit-appearance:none" onchange="DATA.invUtensilios[${realIdx}].est=this.value;save();renderInvUtil()">
+          ${['ok','rev','rep'].map(v=>`<option value="${v}" ${it.est===v?'selected':''}>${EST_LABELS[v]}</option>`).join('')}
+        </select>
+        <button onclick="DATA.invUtensilios.splice(${realIdx},1);save();renderInvUtil()" style="background:none;border:none;color:var(--t3);font-size:.8rem;cursor:pointer">🗑</button>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  el.innerHTML=html||'<div class="empty"><span class="eico">🔪</span>Sin utensilios registrados</div>';
+}
+
+function saveInvUtil(){
+  const n=document.getElementById('miu-nom').value.trim();if(!n)return;
+  if(!DATA.invUtensilios)DATA.invUtensilios=[];
+  DATA.invUtensilios.push({id:uid(),n,cat:document.getElementById('miu-cat').value,cant:+document.getElementById('miu-cant').value||1,val:+document.getElementById('miu-val').value||0,est:document.getElementById('miu-est').value,nota:document.getElementById('miu-nota').value});
+  document.getElementById('miu-nom').value='';document.getElementById('miu-nota').value='';
+  save();closeModal('m-inv-util');renderInvUtil();
+}
+
+// ══════════════════════════════════════════════════
+// TOTALES
+// ══════════════════════════════════════════════════
+function totInv(){return DATA.presupuesto.reduce((s,sec)=>s+sec.items.reduce((ss,it)=>ss+it.c*it.p,0),0)}
+function totGas(){return DATA.gastos.reduce((s,sec)=>s+sec.items.reduce((ss,it)=>ss+it.m,0),0)}
+function totAho(){return(DATA.aportaciones||[]).reduce((s,a)=>s+a.monto,0)}
+function totAhoPorSocio(quien){return(DATA.aportaciones||[]).filter(a=>a.quien===quien).reduce((s,a)=>s+a.monto,0)}
+function checkStats(){
+  const all=DATA.checklist.flatMap(s=>s.items);
+  const done=all.filter(i=>i.done).length;
+  return{done,total:all.length,pct:all.length>0?Math.round(done/all.length*100):0};
+}
+
+// ══════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════
+// ══════════════════════════════════════════════════
+// SOCIOS
+// ══════════════════════════════════════════════════
+function renderSocios(){
+  const inv = totInv();
+  const gas = totGas();
+  const metaPorSocio = inv / 3;
+  const set = (id,v,clr) => { const e=document.getElementById(id); if(e){e.textContent=v; if(clr)e.style.color=clr;} };
+
+  // Meta por socio
+  set('meta-por-socio', fmt(metaPorSocio));
+
+  // Cada socio tiene su input — Cons también
+  const consVal   = parseFloat(document.getElementById('cons-input')?.value)   || 0;
+  const anaVal    = parseFloat(document.getElementById('ana-input')?.value)     || 0;
+  const martinVal = parseFloat(document.getElementById('martin-input')?.value)  || 0;
+  const total3    = consVal + anaVal + martinVal;
+
+  // Barra individual de cada socio vs su parte (1/3 del total)
+  const socios = [
+    {bar:'cons-bar',   pct:metaPorSocio>0?Math.min(100,Math.round(consVal/metaPorSocio*100)):0,   lbl:'cons-pct',   val:consVal,  clr:'var(--y)'},
+    {bar:'ana-bar',    pct:metaPorSocio>0?Math.min(100,Math.round(anaVal/metaPorSocio*100)):0,     lbl:'ana-pct',    val:anaVal,   clr:'#E879A0'},
+    {bar:'martin-bar', pct:metaPorSocio>0?Math.min(100,Math.round(martinVal/metaPorSocio*100)):0, lbl:'martin-pct', val:martinVal,clr:'var(--blue)'},
+  ];
+  socios.forEach(s=>{
+    const b=document.getElementById(s.bar);
+    if(b){b.style.width=s.pct+'%';b.style.background=s.pct>=100?'var(--gc)':s.clr;}
+    set(s.lbl, s.pct+'% de su parte ('+fmt(s.val)+')');
+  });
+
+  // Barra general del equipo
+  const pctTotal = inv>0?Math.min(100,Math.round(total3/inv*100)):0;
+  const barTotal = document.getElementById('socios-bar-total');
+  if(barTotal){
+    barTotal.style.width=pctTotal+'%';
+    barTotal.style.background=pctTotal<30?'linear-gradient(90deg,var(--r),var(--o))':pctTotal<70?'linear-gradient(90deg,var(--o),var(--y))':'linear-gradient(90deg,var(--gc),var(--y))';
+  }
+  set('socios-pct-total', pctTotal+'%');
+  set('socios-total', fmt(total3));
+  set('socios-meta',  fmt(inv));
+  const falta = Math.max(0, inv - total3);
+  const fe = document.getElementById('socios-falta');
+  if(fe){fe.textContent=falta===0?'✅ ¡Completo!':fmt(falta); fe.style.color=falta===0?'var(--gc)':'var(--danger)';}
+
+  // Proyección ganancias — 33.33% cada uno
+  const ticket=120, dias=26, cpct=0.40;
+  const unMod=Math.max(0,50*ticket*dias*(1-cpct)-gas);
+  const c33m=unMod*(1/3);
+  set('cons-ganancia',    fmt(c33m)+'/mes');
+  set('ana-ganancia',     fmt(c33m)+'/mes');
+  set('martin-ganancia',  fmt(c33m)+'/mes');
+
+  // Proyección tabla completa — cuánto generaría el negocio en CDMX
+  const proj = document.getElementById('socios-proyeccion');
+  if(proj){
+    const escenarios=[[20,'😟 Bajo'],[50,'😐 Moderado'],[80,'😊 Bueno'],[120,'🚀 Muy bueno'],[200,'🔥 Viral Roma Norte']];
+    proj.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3px;padding:5px 0;font-size:.58rem;color:var(--t3);font-weight:700;text-transform:uppercase;border-bottom:1px solid var(--bord);margin-bottom:4px">
+        <span>Escenario</span><span style="text-align:right">Ventas/mes</span><span style="text-align:right">Util. neta</span><span style="text-align:right">C/socio</span>
+      </div>`+
+      escenarios.map(([cli,nom])=>{
+        const v=cli*ticket*dias;
+        const cp=v*cpct;
+        const uneto=Math.max(0,v-cp-gas);
+        const porSocio=uneto*(1/3);
+        const color=uneto>0?'var(--gc)':'var(--danger)';
+        return `<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3px;padding:7px 0;border-bottom:1px solid var(--bord);align-items:center">
+          <div>
+            <div style="font-size:.72rem;font-weight:700">${nom}</div>
+            <div style="font-size:.6rem;color:var(--t3)">${cli} cli/día</div>
+          </div>
+          <div style="font-family:'DM Mono';font-size:.78rem;color:var(--y);text-align:right">${fmt(v)}</div>
+          <div style="font-family:'DM Mono';font-size:.78rem;color:${color};text-align:right">${fmt(uneto)}</div>
+          <div style="font-family:'DM Mono';font-size:.82rem;font-weight:700;color:${color};text-align:right">${fmt(porSocio)}</div>
+        </div>`;
+      }).join('')+
+      `<div style="padding:8px;background:rgba(34,197,94,.07);border-radius:6px;margin-top:8px;font-size:.7rem;color:var(--gc)">
+        💡 En Roma Norte con buen marketing y horario correcto (12-3pm y 7-11pm), <strong>80 clientes/día es alcanzable</strong> en el primer mes. La zona tiene alto flujo de jóvenes dispuestos a gastar $100-150 en una comida rápida premium.
+      </div>`;
+  }
+}
+
+function renderPage(pg){
+  if(pg==='dash')renderDash();
+  else if(pg==='ahorro')renderAhorro();
+  else if(pg==='pres')renderPres();
+  else if(pg==='ventas'){renderVentas();vtab('caja');}
+  else if(pg==='check')renderCheck();
+  else if(pg==='gastos')renderGas();
+  else if(pg==='socios'){renderSocios();}
+}
+
+function renderDash(){
+  const inv=totInv(),gas=totGas(),aho=totAho();
+  const falta=Math.max(0,inv-aho);
+  const pct=inv>0?Math.min(100,Math.round(aho/inv*100)):0;
+  const now=new Date(),mes=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const vmes=(DATA.ventas||[]).filter(v=>v.fecha?.startsWith(mes)).reduce((s,v)=>s+v.monto,0);
+  const vcount=(DATA.ventas||[]).filter(v=>v.fecha?.startsWith(mes)).length;
+  const margen=0.60,eq=gas/margen,cli=Math.ceil(eq/(120*26));
+  const ck=checkStats();
+
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('d-inv',fmt(inv)); set('d-aho',fmt(aho));
+  set('d-aho-pct',pct+'% de la meta');
+  set('d-falta',fmt(falta));
+  set('d-falta-ss',falta===0?'¡Meta alcanzada! 🎉':'');
+  const fc=document.getElementById('d-falta');if(fc)fc.style.color=falta===0?'var(--gc)':'var(--danger)';
+  set('d-men',fmt(gas));
+  const dapCons=totAhoPorSocio('cons'),dapAna=totAhoPorSocio('ana'),dapMartin=totAhoPorSocio('martin');
+  set('d-ap-cons',fmt(dapCons));set('d-ap-ana',fmt(dapAna));set('d-ap-martin',fmt(dapMartin));
+  set('d-bar-aho',fmt(aho)+' aportados');set('d-bar-meta',fmt(inv));
+  const bar=document.getElementById('d-bar');
+  if(bar){bar.style.width=pct+'%';bar.style.background=pct<30?'linear-gradient(90deg,var(--r),var(--o))':pct<70?'linear-gradient(90deg,var(--o),var(--y))':'linear-gradient(90deg,var(--gc),var(--y))';}
+  set('d-chk-lbl',`${ck.done} de ${ck.total} completados`);
+  set('d-chk-pct',ck.pct+'%');
+  const cb=document.getElementById('d-chk-bar');if(cb){cb.style.width=ck.pct+'%';cb.style.background=ck.pct<30?'var(--r)':ck.pct<70?'var(--o)':'var(--gc)';}
+  const badge=document.getElementById('ck-badge');if(badge){const p=ck.total-ck.done;badge.textContent=p;badge.style.display=p>0?'':'none';}
+  set('d-vmes',fmt(vmes)); set('d-vmes-sub',`${vcount} registros`);
+  set('dash-gastos-total',fmt(gas));
+  set('dash-ventas-eq',fmt(eq)+'/mes');
+  set('dash-cli-eq',cli+' clientes/día');
+
+  // Venta mínima diaria
+  const ventaDia = eq/26;
+  const ventaDiaEl = document.getElementById('d-venta-dia');
+  if(ventaDiaEl) ventaDiaEl.textContent = fmt(ventaDia);
+  const ventaDiaSub = document.getElementById('d-venta-dia-sub');
+  if(ventaDiaSub) ventaDiaSub.textContent = `≈ ${cli} clientes · ${fmt(ventaDia/26)} por hora (10h de operación)`;
+  // Para ganar $5k extra c/u (3 socios = $15k extra)
+  const extra = (gas + 15000) / margen;
+  const cliExtra = Math.ceil(extra / (120*26));
+  set('dash-cli-util', cliExtra+' clientes/día');
+
+  // Cuenta regresiva
+  const hoy = new Date('2026-06-09');
+  const meta_fecha = new Date('2026-08-01');
+  const total_dias = Math.round((meta_fecha - hoy) / (1000*60*60*24));
+  const hoy_real = new Date();
+  const dias_pasados = Math.max(0, Math.round((hoy_real - hoy) / (1000*60*60*24)));
+  const dias_left = Math.max(0, total_dias - dias_pasados);
+  const tpct = Math.min(100, Math.round(dias_pasados / total_dias * 100));
+  const tbar = document.getElementById('d-tiempo-bar');
+  if(tbar){ tbar.style.width=tpct+'%'; tbar.style.background=tpct>80?'linear-gradient(90deg,var(--r),var(--o))':'linear-gradient(90deg,var(--o),var(--y))';}
+  set('d-dias-left', dias_left+' días');
+  set('d-tiempo-pct', tpct+'%');
+
+  // también actualizar barra d-falta
+  const fcEl = document.getElementById('d-falta-card');
+  if(fcEl) fcEl.className = 'stat '+(falta===0?'g':'r');
+
+  // Escenarios
+  const esc=document.getElementById('dash-escenarios');
+  if(esc){
+    const ticket=120,dias=26,cpct=0.40;
+    const gf=gas-(DATA.gastos.find(s=>s.id==='g3')?.items.reduce((s,it)=>s+it.m,0)||0);
+    const rows=[[25,'😟'],[50,'😐'],[80,'😊'],[120,'🚀']];
+    esc.innerHTML=rows.map(([c,e])=>{
+      const v=c*ticket*dias,cp=v*cpct,ub=v-cp,un=ub-gf;
+      return`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bord)">
+        <span style="font-size:.78rem;color:var(--t2)">${e} ${c} clientes/día</span>
+        <div style="text-align:right">
+          <span style="font-family:'DM Mono';font-size:.82rem;color:var(--y)">${fmt(v)}</span>
+          <span style="font-family:'DM Mono';font-size:.75rem;margin-left:6px;color:${un>=0?'var(--gc)':'var(--danger)'}">${fmt(un)}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+
+// ══════════════════════════════════════════════════
+// AHORRO
+// ══════════════════════════════════════════════════
+let apFiltro='todos';
+function renderAhorro(){
+  const inv=totInv(),aho=totAho(),falta=Math.max(0,inv-aho);
+  const pct=inv>0?Math.min(100,Math.round(aho/inv*100)):0;
+  const cons=totAhoPorSocio('cons'),ana=totAhoPorSocio('ana'),mar=totAhoPorSocio('martin');
+  const set=(id,v,clr)=>{const e=document.getElementById(id);if(e){e.textContent=v;if(clr)e.style.color=clr;}};
+  set('ap-total-cons',fmt(cons)); set('ap-total-ana',fmt(ana)); set('ap-total-martin',fmt(mar));
+  set('ap-grand-total',fmt(aho)); set('ap-meta',fmt(inv));
+  set('ap-pct',pct+'% aportado');
+  set('ap-falta',falta===0?'¡Inversión cubierta! ✅':'Falta '+fmt(falta));
+  const bar=document.getElementById('ap-bar');
+  if(bar){bar.style.width=pct+'%';bar.style.background=pct<30?'linear-gradient(90deg,var(--r),var(--o))':pct<70?'linear-gradient(90deg,var(--o),var(--y))':'linear-gradient(90deg,var(--gc),var(--y))';}
+  filtrarAportaciones(apFiltro);
+}
+function filtrarAportaciones(filtro){
+  apFiltro=filtro;
+  ['todos','cons','ana','martin'].forEach(f=>{
+    const btn=document.getElementById('apf-'+f);if(!btn)return;
+    btn.style.background=f===filtro?'var(--o)':'var(--card2)';
+    btn.style.color=f===filtro?'#0D0500':'var(--t2)';
+  });
+  const lista=DATA.aportaciones||[];
+  const mostrar=filtro==='todos'?lista:lista.filter(a=>a.quien===filtro);
+  const el=document.getElementById('ap-list');if(!el)return;
+  if(mostrar.length===0){
+    el.innerHTML='<div class="empty"><span class="eico">💸</span>Sin aportaciones'+(filtro!=='todos'?' de este socio':'')+'. Registra arriba.</div>';
+    return;
+  }
+  const clrs={cons:'var(--y)',ana:'#E879A0',martin:'var(--blue)'};
+  const icos={cons:'🍗',ana:'🎨',martin:'🛠️'};
+  const noms={cons:'Cons',ana:'Ana',martin:'Martín'};
+  const totalFiltro=mostrar.reduce((s,a)=>s+a.monto,0);
+  el.innerHTML=
+    `<div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--card2);border-radius:8px;margin-bottom:8px">
+      <span style="font-size:.75rem;color:var(--t2)">${filtro==='todos'?'Total aportado':'Total '+noms[filtro]}</span>
+      <span style="font-family:'DM Mono';font-size:1rem;color:var(--gc);font-weight:700">${fmt(totalFiltro)}</span>
+    </div>`+
+    [...mostrar].reverse().map(a=>{
+      const i=lista.indexOf(a);
+      const clr=clrs[a.quien]||'var(--y)';
+      return `<div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--bord);align-items:flex-start">
+        <div style="width:32px;height:32px;border-radius:50%;background:${clr}22;border:1.5px solid ${clr}44;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0">${icos[a.quien]||'💰'}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start">
+            <div>
+              <div style="font-size:.82rem;font-weight:700;color:${clr}">${noms[a.quien]||a.quien}</div>
+              <div style="font-size:.78rem;color:var(--t)">${a.cat}</div>
+              <div style="font-size:.72rem;color:var(--t2);margin-top:1px">${a.desc}</div>
+              ${a.comprobante?`<div style="font-size:.63rem;color:var(--t3)">📄 ${a.comprobante}</div>`:''}
+              <div style="font-size:.62rem;color:var(--t3)">📅 ${a.fecha}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-family:'DM Mono';font-size:1rem;color:var(--gc);font-weight:700">${fmt(a.monto)}</div>
+              <button style="background:none;border:none;color:var(--t3);font-size:.72rem;cursor:pointer;margin-top:3px" onclick="delAportacion(${i})">🗑 borrar</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+}
+function addAportacion(){
+  const m=parseFloat(document.getElementById('a-monto').value);if(!m||m<=0)return;
+  if(!DATA.aportaciones)DATA.aportaciones=[];
+  DATA.aportaciones.push({
+    id:uid(),
+    quien:document.getElementById('ap-quien').value,
+    cat:document.getElementById('ap-categoria').value,
+    desc:document.getElementById('ap-desc').value||'Gasto del negocio',
+    fecha:document.getElementById('a-fecha').value||today(),
+    monto:m,
+    comprobante:document.getElementById('ap-comprobante').value,
+  });
+  document.getElementById('a-monto').value='';
+  document.getElementById('ap-desc').value='';
+  document.getElementById('ap-comprobante').value='';
+  save();renderAhorro();renderDash();
+}
+function addAhorro(){addAportacion();}
+function delAportacion(i){
+  if(!confirm('¿Eliminar esta aportación?'))return;
+  DATA.aportaciones.splice(i,1);
+  save();renderAhorro();renderDash();
+}
+
+// PRESUPUESTO
+// ══════════════════════════════════════════════════
+function renderPres(){
+  let html='';
+  DATA.presupuesto.forEach((sec,si)=>{
+    const sub=sec.items.reduce((s,it)=>s+it.c*it.p,0);
+    html+=`<div class="pcat" style="border-left:3px solid ${sec.color}">
+      <div class="pcat-hdr" onclick="toggleAcc(this)" style="background:${sec.color}28">
+        <span>${sec.titulo}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-family:'DM Mono';font-size:.8rem;color:var(--y)">${fmt(sub)}</span>
+          <span style="font-size:.68rem;color:var(--t3)">▼</span>
+        </div>
+      </div>
+      <div class="pcat-body">
+        <div style="display:grid;grid-template-columns:1fr 42px 76px 62px 28px;gap:4px;padding:5px 11px 2px;font-size:.56rem;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;background:rgba(0,0,0,.3)">
+          <span>Artículo</span><span style="text-align:center">Cant.</span><span style="text-align:right">P.Unit.</span><span style="text-align:right">Total</span><span></span>
+        </div>`;
+    sec.items.forEach((it,ii)=>{
+      html+=`<div style="display:grid;grid-template-columns:1fr 42px 76px 62px 28px;gap:4px;align-items:center;padding:7px 11px;border-top:1px solid var(--bord);${ii%2?'background:rgba(255,255,255,.02)':''}">
+        <div onclick="openEditItem(${si},${ii})" style="cursor:pointer">
+          <div style="font-size:.78rem;font-weight:600;color:var(--t)">${it.n}</div>
+          ${it.d?`<div style="font-size:.6rem;color:var(--t3)">${it.d}</div>`:''}
+          <div style="font-size:.58rem;color:var(--o);margin-top:1px">✏️ editar</div>
+        </div>
+        <input class="ni sm" type="number" value="${it.c}" min="0" oninput="DATA.presupuesto[${si}].items[${ii}].c=+this.value;save();recalcPres()">
+        <input class="ni" type="number" value="${it.p}" min="0" oninput="DATA.presupuesto[${si}].items[${ii}].p=+this.value;save();recalcPres()">
+        <span style="font-family:'DM Mono';font-size:.76rem;color:var(--y);text-align:right">${fmt(it.c*it.p)}</span>
+        <button onclick="openEditItem(${si},${ii})" style="background:none;border:none;color:var(--t3);cursor:pointer;padding:2px;font-size:.85rem">✏️</button>
+      </div>`;
+    });
+    html+=`<div style="padding:7px 11px;border-top:1px solid var(--bord);background:rgba(0,0,0,.2)">
+      <button onclick="openAddItem(${si})" style="width:100%;background:transparent;border:1px dashed var(--bord2);color:var(--o);padding:6px;border-radius:6px;font-size:.76rem;font-weight:700;cursor:pointer">＋ Agregar artículo aquí</button>
+    </div></div></div>`;
+  });
+  document.getElementById('pres-content').innerHTML=html;
+  recalcPres();
+}
+function recalcPres(){
+  const t=totInv();
+  const el=document.getElementById('p-total');if(el)el.textContent=fmt(t);
+  const usd=document.getElementById('p-usd');if(usd)usd.textContent=`≈ USD $${Math.round(t/17.5).toLocaleString('es-MX')} (a $17.50/dólar)`;
+  const st=document.getElementById('p-presup-status');
+  if(st){
+    if(t<=70000)st.textContent=`✅ Dentro de tu presupuesto ($40k-$70k)`;
+    else st.textContent=`⚠️ Supera tu presupuesto en ${fmt(t-70000)} — ajusta valores`;
+    st.style.color=t<=70000?'var(--gc)':'var(--danger)';
+  }
+  renderDash();
+}
+function toggleAcc(hdr){
+  const body=hdr.nextElementSibling;
+  const open=body.classList.toggle('open');
+  const arr=hdr.querySelector('span:last-child');if(arr)arr.textContent=open?'▲':'▼';
+}
+function openAddItem(si){
+  const sel=document.getElementById('pi-cat');
+  sel.innerHTML=DATA.presupuesto.map((s,i)=>`<option value="${i}" ${i===si?'selected':''}>${s.titulo}</option>`).join('');
+  ['pi-nom','pi-det'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pi-can').value='1';
+  document.getElementById('pi-pre').value='';
+  openModal('m-pitem');
+}
+function savePresItem(){
+  const si=+document.getElementById('pi-cat').value;
+  const n=document.getElementById('pi-nom').value.trim();if(!n)return;
+  DATA.presupuesto[si].items.push({n,d:document.getElementById('pi-det').value,c:+document.getElementById('pi-can').value||1,p:+document.getElementById('pi-pre').value||0});
+  save();closeModal('m-pitem');renderPres();
+}
+function openEditItem(si,ii){
+  const it=DATA.presupuesto[si].items[ii];
+  document.getElementById('pe-si').value=si;document.getElementById('pe-ii').value=ii;
+  document.getElementById('pe-nom').value=it.n;document.getElementById('pe-det').value=it.d||'';
+  document.getElementById('pe-can').value=it.c;document.getElementById('pe-pre').value=it.p;
+  openModal('m-pedit');
+}
+function savePresEdit(){
+  const si=+document.getElementById('pe-si').value,ii=+document.getElementById('pe-ii').value;
+  DATA.presupuesto[si].items[ii]={n:document.getElementById('pe-nom').value,d:document.getElementById('pe-det').value,c:+document.getElementById('pe-can').value||1,p:+document.getElementById('pe-pre').value||0};
+  save();closeModal('m-pedit');renderPres();
+}
+function delPresItem(){
+  const si=+document.getElementById('pe-si').value,ii=+document.getElementById('pe-ii').value;
+  if(!confirm(`¿Eliminar "${DATA.presupuesto[si].items[ii].n}"?`))return;
+  DATA.presupuesto[si].items.splice(ii,1);save();closeModal('m-pedit');renderPres();
+}
+function savePCat(){
+  const n=document.getElementById('pc-nom').value.trim();if(!n)return;
+  DATA.presupuesto.push({id:'p'+uid(),titulo:n,color:document.getElementById('pc-col').value,items:[]});
+  save();closeModal('m-pcat');renderPres();
+}
+
+// ══════════════════════════════════════════════════
+// GASTOS
+// ══════════════════════════════════════════════════
+function renderGas(){
+  let html='';
+  DATA.gastos.forEach((sec,si)=>{
+    const sub=sec.items.reduce((s,it)=>s+it.m,0);
+    html+=`<div class="card" style="border-left:3px solid ${sec.color};padding:0;overflow:hidden;margin-bottom:10px">
+      <div style="background:${sec.color}28;padding:9px 14px;display:flex;justify-content:space-between;font-weight:700;font-size:.84rem">
+        <span>${sec.titulo}</span><span style="font-family:'DM Mono';color:var(--y)">${fmt(sub)}</span>
+      </div>`;
+    sec.items.forEach((it,ii)=>{
+      html+=`<div style="display:grid;grid-template-columns:1fr auto;align-items:center;padding:7px 14px;border-top:1px solid var(--bord);gap:8px;${ii%2?'background:rgba(255,255,255,.015)':''}">
+        <div style="font-size:.8rem">${it.n}${it.d?`<div style="font-size:.63rem;color:var(--t3)">${it.d}</div>`:''}</div>
+        <input class="ni" type="number" value="${it.m}" min="0" oninput="DATA.gastos[${si}].items[${ii}].m=+this.value;save();recalcGas()">
+      </div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('gas-content').innerHTML=html;
+  recalcGas();
+}
+function recalcGas(){
+  const t=totGas();
+  const el=document.getElementById('g-total');if(el)el.textContent=fmt(t);
+  const margen=0.60,eq=t/margen,cli=Math.ceil(eq/(120*26));
+  const ge=document.getElementById('g-eq');if(ge)ge.textContent=fmt(eq)+'/mes';
+  const gc=document.getElementById('g-eq-cli');if(gc)gc.textContent=`≈ ${cli} clientes/día a $120 ticket`;
+  renderDash();
+}
+
+// ══════════════════════════════════════════════════
+// VENTAS / PUNTO DE VENTA
+// ══════════════════════════════════════════════════
+let vtabAct='caja',vh_mes=new Date().toISOString().slice(0,7);
+
+function vtab(t){
+  vtabAct=t;
+  ['caja','hist','menu'].forEach(x=>{
+    const p=document.getElementById('vp-'+x);if(p)p.style.display=x===t?'block':'none';
+    const b=document.getElementById('vtab-'+x);if(b){b.style.background=x===t?'var(--o)':'var(--card2)';b.style.color=x===t?'#0D0500':'var(--t2)';}
+  });
+  if(t==='hist')renderVHistorial();
+  if(t==='menu')renderMenu();
+}
+
+function renderVentas(){
+  const now=new Date(),tod=today();
+  const mes=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const all=DATA.ventas||[];
+  const dm=all.filter(v=>v.fecha?.startsWith(mes));
+  const dh=all.filter(v=>v.fecha===tod);
+  const tmes=dm.reduce((s,v)=>s+v.monto,0);
+  const thoy=dh.reduce((s,v)=>s+v.monto,0);
+  const choy=dh.reduce((s,v)=>s+v.clientes,0);
+  const tcli=dm.reduce((s,v)=>s+v.clientes,0);
+  const tick=tcli>0?tmes/tcli:0;
+  const best=dm.length>0?dm.reduce((m,v)=>v.monto>m.monto?v:m):null;
+  const tacum=all.reduce((s,v)=>s+v.monto,0);
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('v-hoy',fmt(thoy));set('v-hoy-cli',choy+' cli.');
+  set('v-mes',fmt(tmes));set('v-mes-dias',dm.length+' días');
+  set('v-tick',fmt(tick));
+  set('v-best',best?fmt(best.monto):'$0');set('v-best-f',best?best.fecha:'—');
+  set('v-acum',fmt(tacum));
+  const lista=document.getElementById('v-hoy-list');
+  if(lista){
+    lista.innerHTML=dh.length===0
+      ?'<div class="empty"><span class="eico">🧾</span>Sin ventas hoy</div>'
+      :dh.map(v=>`<div class="card" style="padding:11px 13px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:.83rem;font-weight:700">${v.desc}</div>
+            <div style="font-size:.66rem;color:var(--t3);margin-top:2px">${v.clientes} clientes · ${v.fecha}</div></div>
+          <div style="text-align:right">
+            <div style="font-family:'DM Mono';font-size:.95rem;color:var(--gc);font-weight:700">${fmt(v.monto)}</div>
+            <button class="btn btn-danger btn-sm" style="margin-top:3px;padding:3px 7px" onclick="delVenta('${v.id}')">✕</button>
+          </div>
+        </div>`).join('');
+  }
+  renderDash();
+}
+
+let vh_mes_cur=new Date().toISOString().slice(0,7);
+function cambiarMes(d){
+  const [y,m]=vh_mes_cur.split('-').map(Number);
+  const nd=new Date(y,m-1+d,1);
+  vh_mes_cur=nd.getFullYear()+'-'+String(nd.getMonth()+1).padStart(2,'0');
+  renderVHistorial();
+}
+function renderVHistorial(){
+  const all=DATA.ventas||[];
+  const dm=all.filter(v=>v.fecha?.startsWith(vh_mes_cur)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const total=dm.reduce((s,v)=>s+v.monto,0);
+  const cli=dm.reduce((s,v)=>s+v.clientes,0);
+  const dias=new Set(dm.map(v=>v.fecha)).size;
+  const prom=dias>0?total/dias:0,tick=cli>0?total/cli:0;
+  const [y,m]=vh_mes_cur.split('-').map(Number);
+  const mn=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('vh-mes-label',mn[m-1]+' '+y);
+  set('vh-mes-sub',dias+' día'+(dias!==1?'s':'')+' registrado'+(dias!==1?'s':''));
+  set('vh-total',fmt(total));set('vh-dias',dias);set('vh-prom',fmt(prom));set('vh-cli',cli);set('vh-tick',fmt(tick));
+  set('vf-total',fmt(total));set('vf-cli',cli);set('vf-tick',fmt(tick));
+  const metaEl=document.getElementById('vh-meta');
+  const meta=metaEl?parseFloat(metaEl.value)||120000:120000;
+  const pct=Math.min(100,Math.round(total/meta*100));
+  const bar=document.getElementById('vh-bar');
+  if(bar){bar.style.width=pct+'%';bar.style.background=pct<40?'linear-gradient(90deg,var(--r),var(--o))':pct<80?'linear-gradient(90deg,var(--o),var(--y))':'linear-gradient(90deg,var(--gc),var(--y))';}
+  set('vh-pct-lbl',pct+'% de la meta');
+  set('vh-falta-lbl',total>=meta?'✅ ¡Meta superada!':'Falta '+fmt(meta-total));
+  // Semanas
+  const semEl=document.getElementById('vh-semanas');
+  if(semEl&&dm.length>0){
+    const sems={};
+    dm.forEach(v=>{const sw=Math.ceil(new Date(v.fecha+'T00:00:00').getDate()/7);if(!sems[sw])sems[sw]={v:0,c:0,d:new Set()};sems[sw].v+=v.monto;sems[sw].c+=v.clientes;sems[sw].d.add(v.fecha);});
+    semEl.innerHTML='<div style="font-size:.68rem;font-weight:700;color:var(--t3);text-transform:uppercase;margin-bottom:5px">Semanas del mes</div>'+
+      Object.entries(sems).map(([sw,dat])=>`<div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--bord)">
+        <div style="font-size:.7rem;color:var(--t3);width:52px;flex-shrink:0">Sem.${sw}<br><span style="font-size:.6rem">${dat.d.size} días</span></div>
+        <div style="flex:1"><div class="pb" style="height:6px"><div class="pbf" style="width:${Math.min(100,Math.round(dat.v/(total||1)*100))}%;background:var(--o);height:100%"></div></div></div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-family:'DM Mono';font-size:.82rem;color:var(--y);font-weight:700">${fmt(dat.v)}</div><div style="font-size:.6rem;color:var(--t3)">${dat.c} cli.</div></div>
+      </div>`).join('');
+  }else if(semEl)semEl.innerHTML='';
+  const tbody=document.getElementById('v-body');if(!tbody)return;
+  tbody.innerHTML=dm.length===0
+    ?'<tr><td colspan="6" class="empty">Sin ventas este mes</td></tr>'
+    :dm.map(v=>`<tr>
+      <td style="font-size:.7rem;white-space:nowrap;font-weight:600">${v.fecha}</td>
+      <td style="font-size:.72rem;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--t2)">${v.desc}</td>
+      <td class="mono y" style="font-weight:700">${fmt(v.monto)}</td>
+      <td class="mono" style="color:var(--t2)">${v.clientes}</td>
+      <td class="mono" style="color:var(--t3);font-size:.68rem">${v.clientes>0?fmt(v.monto/v.clientes):'—'}</td>
+      <td><button style="background:none;border:none;color:var(--t3);font-size:.8rem;cursor:pointer;padding:2px" onclick="delVenta('${v.id}')">🗑</button></td>
+    </tr>`).join('');
+}
+
+function renderMenu(){
+  const prods = DATA.productos || [];
+  const el = document.getElementById('prod-list');
+  if(!el) return;
+
+  const salsas = DATA.salsas || {
+    pican:['Buffalo Original','Mango Habanero','Buffalo Cajún','BBQ Picante'],
+    salado:['Ajo Parmesano','Lemon Pepper','Lemon Pepper Hot 🔥','Cajún 🔥'],
+    dulce:['BBQ','Buffalo Miel','BBQ Buffalo 🔥','Buffalo Chamoy 🔥','Tamarindo 🔥'],
+    precio_extra:10
+  };
+
+  // Total vendido hoy de todos los productos
+  const totalHoyGlobal = prods.reduce((s,p)=>(p.cnt||0)*p.pre+s,0);
+
+  // Group products
+  const grupos = [
+    {key:'tiras',    label:'🔲 Tiras de Pollo',  color:'var(--r)',    test: p => p.nom.toLowerCase().includes('tira')},
+    {key:'alitas',   label:'🍗 Alitas',           color:'var(--o)',    test: p => p.nom.toLowerCase().includes('alita')},
+    {key:'boneless', label:'🔥 Boneless',         color:'var(--danger)',test: p => p.nom.toLowerCase().includes('boneless')},
+    {key:'fresa',    label:'🥔 Papas Francesa',   color:'#D4A017',    test: p => p.nom.toLowerCase().includes('francesa')},
+    {key:'camote',   label:'🍠 Papas Camote',     color:'#E07020',    test: p => p.nom.toLowerCase().includes('camote')},
+    {key:'bebidas',  label:'🥤 Bebidas',          color:'var(--blue)', test: p => p.nom.toLowerCase().includes('coca')||p.nom.toLowerCase().includes('boing')||p.nom.toLowerCase().includes('agua')},
+    {key:'extras',   label:'➕ Extras',           color:'var(--gc)',   test: p => p.nom.toLowerCase().includes('salsa')||p.nom.toLowerCase().includes('ranch')||p.nom.toLowerCase().includes('vegetal')},
+  ];
+
+  let html = '';
+
+  // HEADER con total del día
+  if(totalHoyGlobal>0){
+    html+=`<div style="background:rgba(34,197,94,.1);border:1.5px solid var(--gc);border-radius:9px;padding:10px 13px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:.75rem;font-weight:700;color:var(--gc)">💰 Total vendido hoy (contador)</div>
+      <div style="font-family:'DM Mono';font-size:1.1rem;color:var(--gc);font-weight:700">${fmt(totalHoyGlobal)}</div>
+    </div>`;
+  }
+
+  // ALERTA TIRAS
+  const tienesTiras = prods.some(p=>p.nom.toLowerCase().includes('tira')&&p.pre>0);
+  if(!tienesTiras){
+    html+=`<div style="background:rgba(227,30,45,.1);border:1.5px solid var(--r);border-radius:9px;padding:10px 13px;margin-bottom:12px">
+      <div style="font-size:.75rem;font-weight:700;color:var(--danger)">🔲 Tiras — precio pendiente de definir</div>
+      <div style="font-size:.7rem;color:var(--t2);margin-top:3px">Ve a <strong>Más → 🧮 Costos por pieza</strong> cuando tengas el precio del kg en Central de Abastos.</div>
+    </div>`;
+  }
+
+  // PRODUCTOS POR GRUPO
+  grupos.forEach(g=>{
+    const items = prods.map((p,i)=>({p,i})).filter(({p})=>g.test(p));
+    if(items.length===0) return;
+    const totalGrupo = items.reduce((s,{p})=>s+(p.cnt||0)*p.pre,0);
+
+    html+=`<div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:2px solid ${g.color};margin-bottom:8px">
+        <div style="font-size:.9rem;font-weight:700;color:${g.color}">${g.label}</div>
+        ${totalGrupo>0?`<div style="font-family:'DM Mono';font-size:.8rem;color:var(--gc);font-weight:700">${fmt(totalGrupo)}</div>`:''}
+      </div>`;
+
+    items.forEach(({p,i})=>{
+      const margen = p.pre>0 ? Math.round((1-p.cos/p.pre)*100) : 0;
+      const mclr = margen>=55?'var(--gc)':margen>=38?'var(--o)':'var(--danger)';
+      const vendidosHoy = (p.cnt||0)*p.pre;
+      html+=`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bord)">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:.82rem;font-weight:600;color:var(--t)">${p.nom.replace(/^[^—]+— /,'')}</div>
+          <div style="font-size:.63rem;margin-top:1px;display:flex;gap:6px;flex-wrap:wrap">
+            ${p.pre>0
+              ? `<span style="color:var(--y);font-weight:700">${fmt(p.pre)}</span><span style="color:var(--t3)">·</span><span style="color:var(--t3)">Costo: ${fmt(p.cos)}</span><span style="color:var(--t3)">·</span><span style="color:${mclr}">${margen}% margen</span>`
+              : `<span style="color:var(--danger);font-weight:700">Precio por definir</span>`
+            }
+            ${vendidosHoy>0?`<span style="color:var(--gc)">· ${fmt(vendidosHoy)} hoy</span>`:''}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+          <button onclick="cambiarProd(${i},-1)" style="background:var(--card2);border:1px solid var(--bord);color:var(--t);width:28px;height:28px;border-radius:6px;font-size:1rem;cursor:pointer;font-weight:700">−</button>
+          <span style="font-family:'DM Mono';font-size:1rem;color:var(--y);min-width:24px;text-align:center;font-weight:700">${p.cnt||0}</span>
+          <button onclick="cambiarProd(${i},1)" style="background:var(--o);border:none;color:#0D0500;width:28px;height:28px;border-radius:6px;font-size:1rem;cursor:pointer;font-weight:700">+</button>
+        </div>
+        <button onclick="if(confirm('¿Eliminar?')){DATA.productos.splice(${i},1);save();renderMenu()}" style="background:none;border:none;color:var(--t3);cursor:pointer;font-size:.85rem;padding:2px">🗑</button>
+      </div>`;
+    });
+    html+='</div>';
+  });
+
+  // SALSAS
+  html+=`<div style="margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:2px solid var(--y);margin-bottom:10px">
+      <div style="font-size:.9rem;font-weight:700;color:var(--y)">🥣 Salsas disponibles</div>
+      <div style="font-size:.72rem;color:var(--t3)">Extra salsa: <strong style="color:var(--y)">+$${salsas.precio_extra}</strong></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div style="padding:10px 9px;background:rgba(227,30,45,.1);border:1px solid rgba(227,30,45,.3);border-radius:8px">
+        <div style="font-size:.63rem;font-weight:700;color:var(--danger);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">🌶️ Pican</div>
+        ${salsas.pican.map(s=>`<div style="font-size:.72rem;color:var(--t2);padding:2px 0;line-height:1.3">• ${s}</div>`).join('')}
+      </div>
+      <div style="padding:10px 9px;background:rgba(252,191,73,.08);border:1px solid rgba(252,191,73,.25);border-radius:8px">
+        <div style="font-size:.63rem;font-weight:700;color:var(--y);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">🧄 Salado</div>
+        ${salsas.salado.map(s=>`<div style="font-size:.72rem;color:var(--t2);padding:2px 0;line-height:1.3">• ${s}</div>`).join('')}
+      </div>
+      <div style="padding:10px 9px;background:rgba(82,183,136,.08);border:1px solid rgba(82,183,136,.25);border-radius:8px">
+        <div style="font-size:.63rem;font-weight:700;color:var(--gc);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">🍯 Dulce</div>
+        ${salsas.dulce.map(s=>`<div style="font-size:.72rem;color:var(--t2);padding:2px 0;line-height:1.3">• ${s}</div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+
+  el.innerHTML = html;
+}
+
+
+function cambiarProd(i,d){if(!DATA.productos)return;DATA.productos[i].cnt=Math.max(0,(DATA.productos[i].cnt||0)+d);save();renderMenu();}
+function saveProd(){
+  const n=document.getElementById('prod-nom').value.trim();if(!n)return;
+  if(!DATA.productos)DATA.productos=[];
+  DATA.productos.push({nom:n,pre:+document.getElementById('prod-pre').value||0,cos:+document.getElementById('prod-cos').value||0,cnt:0});
+  document.getElementById('prod-nom').value='';save();closeModal('m-prod');renderMenu();
+}
+function delProd(i){if(confirm('¿Eliminar?')){DATA.productos.splice(i,1);save();renderMenu();}}
+
+function addVenta(){
+  const m=parseFloat(document.getElementById('v-monto').value);if(!m)return;
+  if(!DATA.ventas)DATA.ventas=[];
+  const turno=document.getElementById('v-turno').value;
+  const extra=document.getElementById('v-desc').value;
+  DATA.ventas.push({id:uid(),fecha:document.getElementById('v-fecha').value||today(),desc:extra?`${turno} — ${extra}`:turno,monto:m,clientes:+document.getElementById('v-cli').value||0});
+  document.getElementById('v-monto').value='';document.getElementById('v-cli').value='';document.getElementById('v-desc').value='';
+  save();renderVentas();renderDash();
+}
+function delVenta(id){if(confirm('¿Eliminar?')){DATA.ventas=(DATA.ventas||[]).filter(v=>v.id!==id);save();renderVentas();if(vtabAct==='hist')renderVHistorial();}}
+function corteCaja(){
+  const tod=today();const dh=(DATA.ventas||[]).filter(v=>v.fecha===tod);
+  const total=dh.reduce((s,v)=>s+v.monto,0),cli=dh.reduce((s,v)=>s+v.clientes,0);
+  alert(`🧾 CORTE — ${tod}\n─────────────────\n💰 Total del día: ${fmt(total)}\n👥 Clientes: ${cli}\n🎯 Ticket prom.: ${cli>0?fmt(total/cli):'$0'}\n📋 Registros: ${dh.length} turno(s)`);
+}
+function cierreMes(){
+  const dm=(DATA.ventas||[]).filter(v=>v.fecha?.startsWith(vh_mes_cur));
+  const total=dm.reduce((s,v)=>s+v.monto,0),cli=dm.reduce((s,v)=>s+v.clientes,0);
+  const dias=new Set(dm.map(v=>v.fecha)).size;
+  const gas=totGas(),costo=total*0.40,ub=total-costo,un=ub-gas;
+  const meta=parseFloat(document.getElementById('vh-meta')?.value)||120000;
+  const [y,m]=vh_mes_cur.split('-').map(Number);
+  const mn=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  alert(`📊 CIERRE — ${mn[m-1].toUpperCase()} ${y}\n─────────────────────\n💰 Ventas: ${fmt(total)}\n👥 Clientes: ${cli}\n🗓️ Días: ${dias}\n📈 Prom/día: ${fmt(dias>0?total/dias:0)}\n🎯 Ticket prom.: ${fmt(cli>0?total/cli:0)}\n─────────────────────\n📦 Costo producto 40%: ${fmt(costo)}\n💵 Utilidad bruta: ${fmt(ub)}\n🏠 Gastos operativos: ${fmt(gas)}\n✅ UTILIDAD NETA: ${fmt(un)}\n─────────────────────\n🎯 Meta: ${fmt(meta)}\n${total>=meta?'🏆 ¡META SUPERADA! +'+fmt(total-meta):'❌ Faltaron '+fmt(meta-total)}`);
+}
+function exportCSV(){
+  const rows=[['Fecha','Descripcion','Monto','Clientes'],...(DATA.ventas||[]).map(v=>[v.fecha,v.desc,v.monto,v.clientes])];
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='ventas_pollocdmx_'+today()+'.csv';a.click();
+}
+
+// ══════════════════════════════════════════════════
+// CHECKLIST
+// ══════════════════════════════════════════════════
+function renderCheck(){
+  const ck=checkStats();
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const barClr=ck.pct<30?'var(--r)':ck.pct<70?'var(--o)':'var(--gc)';
+  const bar=document.getElementById('ck-bar');if(bar){bar.style.width=ck.pct+'%';bar.style.background=barClr;}
+  set('ck-lbl',`${ck.done} de ${ck.total} completados`);set('ck-pct',ck.pct+'%');
+  const badge=document.getElementById('ck-badge');if(badge){const p=ck.total-ck.done;badge.textContent=p;badge.style.display=p>0?'':'none';}
+  let html='';
+  DATA.checklist.forEach((sec,si)=>{
+    const sdone=sec.items.filter(i=>i.done).length;
+    const spct=sec.items.length>0?Math.round(sdone/sec.items.length*100):0;
+    html+=`<div class="card" style="margin-bottom:9px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+        <div style="font-weight:700;font-size:.84rem">${sec.cat}</div>
+        <span style="font-family:'DM Mono';font-size:.7rem;color:var(--t3)">${sdone}/${sec.items.length}</span>
+      </div>
+      <div class="pb pb-sm" style="margin-bottom:7px"><div class="pbf" style="width:${spct}%;background:${spct===100?'var(--gc)':spct>50?'var(--o)':'var(--r)'}"></div></div>`;
+    sec.items.forEach((it,ii)=>{
+      html+=`<div class="chk ${it.done?'done':''}" onclick="toggleCheck(${si},${ii})">
+        <div class="chk-box">${it.done?'✓':''}</div>
+        <div><div class="chk-text">${it.t}</div>${it.n?`<div class="chk-note">${it.n}</div>`:''}</div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('ck-content').innerHTML=html;
+}
+function toggleCheck(si,ii){DATA.checklist[si].items[ii].done=!DATA.checklist[si].items[ii].done;save();renderCheck();renderDash();}
+
+// ══════════════════════════════════════════════════
+// EMPLEADOS / SOCIOS
+// ══════════════════════════════════════════════════
+function renderEmp(){
+  const total=(DATA.empleados||[]).reduce((s,e)=>s+e.sueldo,0);
+  const et=document.getElementById('emp-total');if(et)et.textContent=fmt(total);
+  const body=document.getElementById('emp-body');if(!body)return;
+  body.innerHTML=(DATA.empleados||[]).length===0
+    ?'<tr><td colspan="5" class="empty">Sin registros</td></tr>'
+    :(DATA.empleados||[]).map(e=>`<tr>
+      <td><strong>${e.nombre}</strong></td>
+      <td style="font-size:.72rem">${e.puesto}</td>
+      <td class="mono y">${fmt(e.sueldo)}</td>
+      <td><span class="tag ${e.imss==='si'?'tag-g':'tag-r'}">${e.imss==='si'?'✓':'Pend.'}</span></td>
+      <td><button class="btn btn-danger btn-sm" style="padding:3px 8px" onclick="delEmp('${e.id}')">✕</button></td>
+    </tr>`).join('');
+}
+function saveEmp(){
+  const n=document.getElementById('me-nom').value.trim();if(!n)return;
+  if(!DATA.empleados)DATA.empleados=[];
+  DATA.empleados.push({id:uid(),nombre:n,puesto:document.getElementById('me-pue').value,sueldo:+document.getElementById('me-sue').value||0,imss:document.getElementById('me-ims').value});
+  document.getElementById('me-nom').value='';document.getElementById('me-sue').value='';
+  save();closeModal('m-emp');renderEmp();
+}
+function delEmp(id){if(confirm('¿Eliminar?')){DATA.empleados=(DATA.empleados||[]).filter(e=>e.id!==id);save();renderEmp();}}
+
+// ══════════════════════════════════════════════════
+// INVENTARIO
+// ══════════════════════════════════════════════════
+function renderInv(){
+  const body=document.getElementById('inv-body');if(!body)return;
+  body.innerHTML=(DATA.inventario||[]).length===0
+    ?'<tr><td colspan="5" class="empty">Sin artículos</td></tr>'
+    :(DATA.inventario||[]).map(it=>{
+      const st=it.stock<=0?['tag-r','🚨 Agotado']:it.stock<=it.min?['tag-o','⚠️ Bajo']:['tag-g','✓ OK'];
+      return`<tr>
+        <td><strong style="font-size:.8rem">${it.n}</strong></td>
+        <td><span class="tag tag-gray" style="font-size:.58rem">${it.cat}</span></td>
+        <td style="text-align:center"><input type="number" value="${it.stock}" min="0" style="background:rgba(0,0,0,.3);border:1px solid var(--bord2);color:var(--y);padding:4px 6px;border-radius:5px;font-family:'DM Mono';font-size:.72rem;text-align:center;width:54px;outline:none" oninput="updInv('${it.id}',+this.value)"></td>
+        <td><span class="tag ${st[0]}">${st[1]}</span></td>
+        <td><button class="btn btn-danger btn-sm" style="padding:3px 8px" onclick="delInv('${it.id}')">✕</button></td>
+      </tr>`;
+    }).join('');
+}
+function updInv(id,v){const it=(DATA.inventario||[]).find(x=>x.id===id);if(it){it.stock=v;save();}}
+function saveInv(){
+  const n=document.getElementById('mi-nom').value.trim();if(!n)return;
+  if(!DATA.inventario)DATA.inventario=[];
+  DATA.inventario.push({id:uid(),n,cat:document.getElementById('mi-cat').value,stock:+document.getElementById('mi-stk').value||0,min:+document.getElementById('mi-min').value||0,unit:document.getElementById('mi-uni').value,costo:+document.getElementById('mi-cos').value||0});
+  document.getElementById('mi-nom').value='';save();closeModal('m-inv');renderInv();
+}
+function delInv(id){if(confirm('¿Eliminar?')){DATA.inventario=(DATA.inventario||[]).filter(x=>x.id!==id);save();renderInv();}}
+
+// ══════════════════════════════════════════════════
+// PROVEEDORES
+// ══════════════════════════════════════════════════
+const PCLR={'Pollo/Carnes':'tag-r','Bebidas':'tag-b','Aceites':'tag-o'};
+function renderProv(){
+  const el=document.getElementById('prov-list');if(!el)return;
+  el.innerHTML=(DATA.proveedores||[]).length===0
+    ?'<div class="empty"><span class="eico">🤝</span>Sin proveedores</div>'
+    :(DATA.proveedores||[]).map(p=>`<div class="card" style="margin-bottom:9px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+            <strong style="font-size:.88rem">${p.n}</strong>
+            <span class="tag ${PCLR[p.tipo]||'tag-gray'}">${p.tipo}</span>
+          </div>
+          ${p.tel?`<div style="font-size:.74rem;color:var(--t2);margin-bottom:2px">📞 ${p.tel}</div>`:''}
+          ${p.notas?`<div style="font-size:.7rem;color:var(--t3)">${p.notas}</div>`:''}
+        </div>
+        <button class="btn btn-danger btn-sm" style="padding:3px 8px;margin-left:6px" onclick="delProv('${p.id}')">✕</button>
+      </div>
+    </div>`).join('');
+}
+function saveProv(){
+  const n=document.getElementById('mp-nom').value.trim();if(!n)return;
+  if(!DATA.proveedores)DATA.proveedores=[];
+  DATA.proveedores.push({id:uid(),n,tipo:document.getElementById('mp-tip').value,tel:document.getElementById('mp-tel').value,notas:document.getElementById('mp-not').value});
+  document.getElementById('mp-nom').value='';document.getElementById('mp-tel').value='';document.getElementById('mp-not').value='';
+  save();closeModal('m-prov');renderProv();
+}
+function delProv(id){if(confirm('¿Eliminar?')){DATA.proveedores=(DATA.proveedores||[]).filter(p=>p.id!==id);save();renderProv();}}
+
+// ══════════════════════════════════════════════════
+// NOTAS
+// ══════════════════════════════════════════════════
+const TMAP={urgente:['tag-r','🔴 Urgente'],pendiente:['tag-o','⏳ Pendiente'],idea:['tag-b','💡 Idea'],listo:['tag-g','✅ Listo'],info:['tag-gray','ℹ️ Info']};
+function renderNotas(){
+  const el=document.getElementById('notas-list');if(!el)return;
+  el.innerHTML=(DATA.notas||[]).length===0
+    ?'<div class="empty"><span class="eico">📝</span>Sin notas</div>'
+    :(DATA.notas||[]).map(n=>{
+      const [cls,lbl]=TMAP[n.tag]||['tag-gray',n.tag];
+      return`<div class="card" style="margin-bottom:9px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap">
+              <strong style="font-size:.86rem">${n.tit}</strong>
+              <span class="tag ${cls}">${lbl}</span>
+            </div>
+            <div style="font-size:.78rem;color:var(--t2);white-space:pre-wrap">${n.con}</div>
+            <div style="font-size:.62rem;color:var(--t3);margin-top:3px">${n.fecha}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" style="padding:3px 8px;margin-left:7px" onclick="delNota('${n.id}')">✕</button>
+        </div>
+      </div>`;
+    }).join('');
+}
+function saveNota(){
+  const t=document.getElementById('mn-tit').value.trim();if(!t)return;
+  if(!DATA.notas)DATA.notas=[];
+  DATA.notas.unshift({id:uid(),tit:t,con:document.getElementById('mn-con').value,tag:document.getElementById('mn-tag').value,fecha:today()});
+  document.getElementById('mn-tit').value='';document.getElementById('mn-con').value='';
+  save();closeModal('m-nota');renderNotas();
+}
+function delNota(id){if(confirm('¿Eliminar?')){DATA.notas=(DATA.notas||[]).filter(n=>n.id!==id);save();renderNotas();}}
+
+// ══════════════════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.mbg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+document.getElementById('a-fecha').value=today();
+document.getElementById('v-fecha').value=today();
+renderDash();
+renderCheck();
+renderSocios();
+</script>
+</body>
+</html>
